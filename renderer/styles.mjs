@@ -196,15 +196,27 @@ const FLEX_JUSTIFY = {
  * The block's own `background` paints the strip behind the button and can never
  * paint the button, so without a selector that reaches `.bz-btn` there was no
  * way at all to recolour one short of editing the design system.
+ *
+ * `COPY` exists for the same reason as `CASCADE`, for type. A Text block's words are `<p>`s
+ * and a Heading's an `<h1>`–`<h6>`, and blocks.css sizes those directly (`.bz-block p`,
+ * `.bz-block h2 { font: … }`) — so a font size, weight, line height or letter spacing set on
+ * the block reached its wrapper and nothing a dealer could see. Only for blocks that ARE one
+ * piece of copy (`COPY_BLOCKS`): on a hero or a section the same size on every heading and
+ * paragraph would flatten the hierarchy the design system draws. A Heading's eyebrow keeps
+ * its own small type.
  */
 const TARGET = {
   SELF: '',
   CASCADE: '*:not(.bz-btn, .bz-input, .bz-req, .bz-form__status)',
+  COPY: ':is(h1, h2, h3, h4, h5, h6, p):not(.bz-eyebrow)',
   BUTTON: '.bz-btn',
 };
 
+/** The blocks whose whole content is one piece of copy, which `copy` fields reach into. */
+const COPY_BLOCKS = new Set(['text', 'heading']);
+
 /** Emission order, so a node's own rule reads first in the compiled sheet. */
-const TARGET_ORDER = [TARGET.SELF, TARGET.CASCADE, TARGET.BUTTON];
+const TARGET_ORDER = [TARGET.SELF, TARGET.CASCADE, TARGET.COPY, TARGET.BUTTON];
 
 /**
  * Everything an override may set. `css` is the property emitted; `accepts`
@@ -213,6 +225,7 @@ const TARGET_ORDER = [TARGET.SELF, TARGET.CASCADE, TARGET.BUTTON];
  * fields as a handful of collapsed sections rather than one flat wall.
  * `target` moves the declaration onto a descendant, and `cascade` repeats it on
  * one as well as the node — see `TARGET` above for why either is ever needed.
+ * `copy` repeats it on a Text or Heading block's own words (`TARGET.COPY`).
  *
  * Declaration order in this object is also *emission* order, which matters in
  * two places: `background` is a shorthand that would reset `background-image`,
@@ -426,16 +439,17 @@ export const STYLE_FIELDS = {
   /* ------------------------------------------------------------ typography */
   textColor: { css: 'color', accepts: alphaColor, cascade: true, label: 'Text colour', group: 'text' },
   textAlign: { css: 'text-align', accepts: oneOf(['left', 'center', 'right']), label: 'Text align', group: 'text' },
-  fontSize: { css: 'font-size', accepts: px(160, 8), label: 'Font size', group: 'text' },
+  fontSize: { css: 'font-size', accepts: px(160, 8), copy: true, label: 'Font size', group: 'text' },
   fontWeight: {
     css: 'font-weight',
     accepts: oneOf(['300', '400', '500', '600', '700', '800', '900']),
+    copy: true,
     label: 'Font weight',
     group: 'text',
     options: ['300', '400', '500', '600', '700', '800', '900'],
   },
-  lineHeight: { css: 'line-height', accepts: num(0.8, 3), label: 'Line height', group: 'text' },
-  letterSpacing: { css: 'letter-spacing', accepts: px(20, -3), label: 'Letter spacing', group: 'text' },
+  lineHeight: { css: 'line-height', accepts: num(0.8, 3), copy: true, label: 'Line height', group: 'text' },
+  letterSpacing: { css: 'letter-spacing', accepts: px(20, -3), copy: true, label: 'Letter spacing', group: 'text' },
   textTransform: {
     css: 'text-transform',
     accepts: oneOf(['none', 'uppercase', 'lowercase', 'capitalize']),
@@ -586,7 +600,7 @@ export function unknownStyleKeys(raw) {
  * Compile one bucket's values into declarations, grouped by the element they
  * style — one list per entry in `TARGET`, keyed by its selector.
  *
- * Only `target` and `cascade` fields ever leave the first group, so a document
+ * Only `target`, `cascade` and `copy` fields ever leave the first group, so a document
  * that sets none of them compiles to exactly the CSS it did before.
  */
 function declarationsFor(values) {
@@ -616,6 +630,7 @@ function declarationsFor(values) {
     const declaration = `${spec.css}:${compiled}`;
     byTarget[spec.target ?? TARGET.SELF].push(declaration);
     if (spec.cascade) byTarget[TARGET.CASCADE].push(declaration);
+    if (spec.copy) byTarget[TARGET.COPY].push(declaration);
   }
 
   // A border width without a style renders nothing: the element default is
@@ -658,6 +673,7 @@ export function compileNodeStyles(nodes) {
           for (const target of TARGET_ORDER) {
             const lines = byTarget[target];
             if (!lines.length) continue;
+            if (target === TARGET.COPY && !COPY_BLOCKS.has(node.type)) continue;
             const selector = target ? `${prefix} ${target}` : prefix;
             perBucket[bucket.key].push(`${selector}{${lines.join(';')}}`);
           }
