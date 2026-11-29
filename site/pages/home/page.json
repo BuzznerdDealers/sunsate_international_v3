@@ -246,7 +246,7 @@
                 "perk2": null,
                 "perk3": null,
                 "departments": "Store",
-                "hours": "Store: 07:00–16:00 Mon–Fri",
+                "hours": "Store: 07:00 AM - 04:00 PM Mon–Fri",
                 "phone2": null,
                 "phone2Url": null,
                 "phone3": null,
@@ -276,14 +276,14 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–16:00 Mon–Fri"
+                    "hours": "07:00 AM - 04:00 PM Mon–Fri"
                   }
                 ],
                 "hoursRows": [
                   {
                     "department": "Store",
                     "key": "store",
-                    "summary": "07:00–16:00 Mon–Fri",
+                    "summary": "07:00 AM - 04:00 PM Mon–Fri",
                     "days": [
                       {
                         "day": "Sunday",
@@ -294,35 +294,35 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–16:00",
+                        "hours": "07:00 AM - 04:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "16:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–16:00",
+                        "hours": "07:00 AM - 04:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "16:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–16:00",
+                        "hours": "07:00 AM - 04:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "16:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–16:00",
+                        "hours": "07:00 AM - 04:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "16:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–16:00",
+                        "hours": "07:00 AM - 04:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "16:00",
                         "closed": false
@@ -365,7 +365,7 @@
                 "perk2": null,
                 "perk3": null,
                 "departments": "Store",
-                "hours": "Store: 07:00–17:00 Mon–Fri",
+                "hours": "Store: 07:00 AM - 05:00 PM Mon–Fri",
                 "phone2": null,
                 "phone2Url": null,
                 "phone3": null,
@@ -403,14 +403,14 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–17:00 Mon–Fri"
+                    "hours": "07:00 AM - 05:00 PM Mon–Fri"
                   }
                 ],
                 "hoursRows": [
                   {
                     "department": "Store",
                     "key": "store",
-                    "summary": "07:00–17:00 Mon–Fri",
+                    "summary": "07:00 AM - 05:00 PM Mon–Fri",
                     "days": [
                       {
                         "day": "Sunday",
@@ -421,35 +421,35 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
@@ -492,7 +492,7 @@
                 "perk2": null,
                 "perk3": null,
                 "departments": "Sales · Service · Parts",
-                "hours": "Sales: 07:00–17:00 Mon–Sat\n\nService: 07:00–17:00 Mon–Sat\n\nParts: 07:00–17:00 Mon–Fri, 07:00–12:00 Sat",
+                "hours": "Sales: 07:00 AM - 05:00 PM Mon–Sat\n\nService: 07:00 AM - 05:00 PM Mon–Sat\n\nParts: 07:00 AM - 05:00 PM Mon–Fri, 07:00 AM - 12:00 PM Sat",
                 "phone2": null,
                 "phone2Url": null,
                 "phone3": null,
@@ -530,7 +530,7 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–17:00 Mon–Sat"
+                    "hours": "07:00 AM - 05:00 PM Mon–Sat"
                   },
                   {
                     "name": "Service",
@@ -538,7 +538,7 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–17:00 Mon–Sat"
+                    "hours": "07:00 AM - 05:00 PM Mon–Sat"
                   },
                   {
                     "name": "Parts",
@@ -546,14 +546,14 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–17:00 Mon–Fri, 07:00–12:00 Sat"
+                    "hours": "07:00 AM - 05:00 PM Mon–Fri, 07:00 AM - 12:00 PM Sat"
                   }
                 ],
                 "hoursRows": [
                   {
                     "department": "Sales",
                     "key": "sales",
-                    "summary": "07:00–17:00 Mon–Sat",
+                    "summary": "07:00 AM - 05:00 PM Mon–Sat",
                     "days": [
                       {
                         "day": "Sunday",
@@ -564,42 +564,42 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Saturday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
@@ -609,7 +609,7 @@
                   {
                     "department": "Service",
                     "key": "service",
-                    "summary": "07:00–17:00 Mon–Sat",
+                    "summary": "07:00 AM - 05:00 PM Mon–Sat",
                     "days": [
                       {
                         "day": "Sunday",
@@ -620,42 +620,42 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Saturday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
@@ -665,7 +665,7 @@
                   {
                     "department": "Parts",
                     "key": "parts",
-                    "summary": "07:00–17:00 Mon–Fri, 07:00–12:00 Sat",
+                    "summary": "07:00 AM - 05:00 PM Mon–Fri, 07:00 AM - 12:00 PM Sat",
                     "days": [
                       {
                         "day": "Sunday",
@@ -676,42 +676,42 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Saturday",
-                        "hours": "07:00–12:00",
+                        "hours": "07:00 AM - 12:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "12:00",
                         "closed": false
@@ -747,7 +747,7 @@
                 "perk2": null,
                 "perk3": null,
                 "departments": "Sales · Service · Parts",
-                "hours": "Sales: 08:00–17:00 Mon–Fri\n\nService: 07:00–17:00 Mon–Fri\n\nParts: 07:00–17:00 Mon–Fri, 08:00–12:00 Sat",
+                "hours": "Sales: 08:00 AM - 05:00 PM Mon–Fri\n\nService: 07:00 AM - 05:00 PM Mon–Fri\n\nParts: 07:00 AM - 05:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
                 "phone2": null,
                 "phone2Url": null,
                 "phone3": null,
@@ -772,7 +772,7 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "08:00–17:00 Mon–Fri"
+                    "hours": "08:00 AM - 05:00 PM Mon–Fri"
                   },
                   {
                     "name": "Service",
@@ -780,7 +780,7 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–17:00 Mon–Fri"
+                    "hours": "07:00 AM - 05:00 PM Mon–Fri"
                   },
                   {
                     "name": "Parts",
@@ -788,14 +788,14 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–17:00 Mon–Fri, 08:00–12:00 Sat"
+                    "hours": "07:00 AM - 05:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat"
                   }
                 ],
                 "hoursRows": [
                   {
                     "department": "Sales",
                     "key": "sales",
-                    "summary": "08:00–17:00 Mon–Fri",
+                    "summary": "08:00 AM - 05:00 PM Mon–Fri",
                     "days": [
                       {
                         "day": "Sunday",
@@ -806,35 +806,35 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "08:00–17:00",
+                        "hours": "08:00 AM - 05:00 PM",
                         "opensAt": "08:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "08:00–17:00",
+                        "hours": "08:00 AM - 05:00 PM",
                         "opensAt": "08:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "08:00–17:00",
+                        "hours": "08:00 AM - 05:00 PM",
                         "opensAt": "08:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "08:00–17:00",
+                        "hours": "08:00 AM - 05:00 PM",
                         "opensAt": "08:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "08:00–17:00",
+                        "hours": "08:00 AM - 05:00 PM",
                         "opensAt": "08:00",
                         "closesAt": "17:00",
                         "closed": false
@@ -851,7 +851,7 @@
                   {
                     "department": "Service",
                     "key": "service",
-                    "summary": "07:00–17:00 Mon–Fri",
+                    "summary": "07:00 AM - 05:00 PM Mon–Fri",
                     "days": [
                       {
                         "day": "Sunday",
@@ -862,35 +862,35 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
@@ -907,7 +907,7 @@
                   {
                     "department": "Parts",
                     "key": "parts",
-                    "summary": "07:00–17:00 Mon–Fri, 08:00–12:00 Sat",
+                    "summary": "07:00 AM - 05:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
                     "days": [
                       {
                         "day": "Sunday",
@@ -918,42 +918,42 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–17:00",
+                        "hours": "07:00 AM - 05:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "17:00",
                         "closed": false
                       },
                       {
                         "day": "Saturday",
-                        "hours": "08:00–12:00",
+                        "hours": "08:00 AM - 12:00 PM",
                         "opensAt": "08:00",
                         "closesAt": "12:00",
                         "closed": false
@@ -989,7 +989,7 @@
                 "perk2": null,
                 "perk3": null,
                 "departments": "Sales · Service · Parts",
-                "hours": "Sales: 07:00–19:00 Mon–Fri, 08:00–12:00 Sat\n\nService: 07:00–19:00 Mon–Fri\n\nParts: 07:00–19:00 Mon–Fri, 08:00–12:00 Sat",
+                "hours": "Sales: 07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat\n\nService: 07:00 AM - 07:00 PM Mon–Fri\n\nParts: 07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
                 "phone2": null,
                 "phone2Url": null,
                 "phone3": null,
@@ -1031,7 +1031,7 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–19:00 Mon–Fri, 08:00–12:00 Sat"
+                    "hours": "07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat"
                   },
                   {
                     "name": "Service",
@@ -1039,7 +1039,7 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–19:00 Mon–Fri"
+                    "hours": "07:00 AM - 07:00 PM Mon–Fri"
                   },
                   {
                     "name": "Parts",
@@ -1047,14 +1047,14 @@
                     "phone": null,
                     "phoneUrl": null,
                     "email": null,
-                    "hours": "07:00–19:00 Mon–Fri, 08:00–12:00 Sat"
+                    "hours": "07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat"
                   }
                 ],
                 "hoursRows": [
                   {
                     "department": "Sales",
                     "key": "sales",
-                    "summary": "07:00–19:00 Mon–Fri, 08:00–12:00 Sat",
+                    "summary": "07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
                     "days": [
                       {
                         "day": "Sunday",
@@ -1065,42 +1065,42 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Saturday",
-                        "hours": "08:00–12:00",
+                        "hours": "08:00 AM - 12:00 PM",
                         "opensAt": "08:00",
                         "closesAt": "12:00",
                         "closed": false
@@ -1110,7 +1110,7 @@
                   {
                     "department": "Service",
                     "key": "service",
-                    "summary": "07:00–19:00 Mon–Fri",
+                    "summary": "07:00 AM - 07:00 PM Mon–Fri",
                     "days": [
                       {
                         "day": "Sunday",
@@ -1121,35 +1121,35 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
@@ -1166,7 +1166,7 @@
                   {
                     "department": "Parts",
                     "key": "parts",
-                    "summary": "07:00–19:00 Mon–Fri, 08:00–12:00 Sat",
+                    "summary": "07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
                     "days": [
                       {
                         "day": "Sunday",
@@ -1177,42 +1177,42 @@
                       },
                       {
                         "day": "Monday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Tuesday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Wednesday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Thursday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Friday",
-                        "hours": "07:00–19:00",
+                        "hours": "07:00 AM - 07:00 PM",
                         "opensAt": "07:00",
                         "closesAt": "19:00",
                         "closed": false
                       },
                       {
                         "day": "Saturday",
-                        "hours": "08:00–12:00",
+                        "hours": "08:00 AM - 12:00 PM",
                         "opensAt": "08:00",
                         "closesAt": "12:00",
                         "closed": false
@@ -1291,7 +1291,7 @@
               "perk2": null,
               "perk3": null,
               "departments": "Store",
-              "hours": "Store: 07:00–16:00 Mon–Fri",
+              "hours": "Store: 07:00 AM - 04:00 PM Mon–Fri",
               "phone2": null,
               "phone2Url": null,
               "phone3": null,
@@ -1321,14 +1321,14 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–16:00 Mon–Fri"
+                  "hours": "07:00 AM - 04:00 PM Mon–Fri"
                 }
               ],
               "hoursRows": [
                 {
                   "department": "Store",
                   "key": "store",
-                  "summary": "07:00–16:00 Mon–Fri",
+                  "summary": "07:00 AM - 04:00 PM Mon–Fri",
                   "days": [
                     {
                       "day": "Sunday",
@@ -1339,35 +1339,35 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–16:00",
+                      "hours": "07:00 AM - 04:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "16:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–16:00",
+                      "hours": "07:00 AM - 04:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "16:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–16:00",
+                      "hours": "07:00 AM - 04:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "16:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–16:00",
+                      "hours": "07:00 AM - 04:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "16:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–16:00",
+                      "hours": "07:00 AM - 04:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "16:00",
                       "closed": false
@@ -1410,7 +1410,7 @@
               "perk2": null,
               "perk3": null,
               "departments": "Store",
-              "hours": "Store: 07:00–17:00 Mon–Fri",
+              "hours": "Store: 07:00 AM - 05:00 PM Mon–Fri",
               "phone2": null,
               "phone2Url": null,
               "phone3": null,
@@ -1448,14 +1448,14 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–17:00 Mon–Fri"
+                  "hours": "07:00 AM - 05:00 PM Mon–Fri"
                 }
               ],
               "hoursRows": [
                 {
                   "department": "Store",
                   "key": "store",
-                  "summary": "07:00–17:00 Mon–Fri",
+                  "summary": "07:00 AM - 05:00 PM Mon–Fri",
                   "days": [
                     {
                       "day": "Sunday",
@@ -1466,35 +1466,35 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
@@ -1537,7 +1537,7 @@
               "perk2": null,
               "perk3": null,
               "departments": "Sales · Service · Parts",
-              "hours": "Sales: 07:00–17:00 Mon–Sat\n\nService: 07:00–17:00 Mon–Sat\n\nParts: 07:00–17:00 Mon–Fri, 07:00–12:00 Sat",
+              "hours": "Sales: 07:00 AM - 05:00 PM Mon–Sat\n\nService: 07:00 AM - 05:00 PM Mon–Sat\n\nParts: 07:00 AM - 05:00 PM Mon–Fri, 07:00 AM - 12:00 PM Sat",
               "phone2": null,
               "phone2Url": null,
               "phone3": null,
@@ -1575,7 +1575,7 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–17:00 Mon–Sat"
+                  "hours": "07:00 AM - 05:00 PM Mon–Sat"
                 },
                 {
                   "name": "Service",
@@ -1583,7 +1583,7 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–17:00 Mon–Sat"
+                  "hours": "07:00 AM - 05:00 PM Mon–Sat"
                 },
                 {
                   "name": "Parts",
@@ -1591,14 +1591,14 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–17:00 Mon–Fri, 07:00–12:00 Sat"
+                  "hours": "07:00 AM - 05:00 PM Mon–Fri, 07:00 AM - 12:00 PM Sat"
                 }
               ],
               "hoursRows": [
                 {
                   "department": "Sales",
                   "key": "sales",
-                  "summary": "07:00–17:00 Mon–Sat",
+                  "summary": "07:00 AM - 05:00 PM Mon–Sat",
                   "days": [
                     {
                       "day": "Sunday",
@@ -1609,42 +1609,42 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Saturday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
@@ -1654,7 +1654,7 @@
                 {
                   "department": "Service",
                   "key": "service",
-                  "summary": "07:00–17:00 Mon–Sat",
+                  "summary": "07:00 AM - 05:00 PM Mon–Sat",
                   "days": [
                     {
                       "day": "Sunday",
@@ -1665,42 +1665,42 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Saturday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
@@ -1710,7 +1710,7 @@
                 {
                   "department": "Parts",
                   "key": "parts",
-                  "summary": "07:00–17:00 Mon–Fri, 07:00–12:00 Sat",
+                  "summary": "07:00 AM - 05:00 PM Mon–Fri, 07:00 AM - 12:00 PM Sat",
                   "days": [
                     {
                       "day": "Sunday",
@@ -1721,42 +1721,42 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Saturday",
-                      "hours": "07:00–12:00",
+                      "hours": "07:00 AM - 12:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "12:00",
                       "closed": false
@@ -1792,7 +1792,7 @@
               "perk2": null,
               "perk3": null,
               "departments": "Sales · Service · Parts",
-              "hours": "Sales: 08:00–17:00 Mon–Fri\n\nService: 07:00–17:00 Mon–Fri\n\nParts: 07:00–17:00 Mon–Fri, 08:00–12:00 Sat",
+              "hours": "Sales: 08:00 AM - 05:00 PM Mon–Fri\n\nService: 07:00 AM - 05:00 PM Mon–Fri\n\nParts: 07:00 AM - 05:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
               "phone2": null,
               "phone2Url": null,
               "phone3": null,
@@ -1817,7 +1817,7 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "08:00–17:00 Mon–Fri"
+                  "hours": "08:00 AM - 05:00 PM Mon–Fri"
                 },
                 {
                   "name": "Service",
@@ -1825,7 +1825,7 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–17:00 Mon–Fri"
+                  "hours": "07:00 AM - 05:00 PM Mon–Fri"
                 },
                 {
                   "name": "Parts",
@@ -1833,14 +1833,14 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–17:00 Mon–Fri, 08:00–12:00 Sat"
+                  "hours": "07:00 AM - 05:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat"
                 }
               ],
               "hoursRows": [
                 {
                   "department": "Sales",
                   "key": "sales",
-                  "summary": "08:00–17:00 Mon–Fri",
+                  "summary": "08:00 AM - 05:00 PM Mon–Fri",
                   "days": [
                     {
                       "day": "Sunday",
@@ -1851,35 +1851,35 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "08:00–17:00",
+                      "hours": "08:00 AM - 05:00 PM",
                       "opensAt": "08:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "08:00–17:00",
+                      "hours": "08:00 AM - 05:00 PM",
                       "opensAt": "08:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "08:00–17:00",
+                      "hours": "08:00 AM - 05:00 PM",
                       "opensAt": "08:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "08:00–17:00",
+                      "hours": "08:00 AM - 05:00 PM",
                       "opensAt": "08:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "08:00–17:00",
+                      "hours": "08:00 AM - 05:00 PM",
                       "opensAt": "08:00",
                       "closesAt": "17:00",
                       "closed": false
@@ -1896,7 +1896,7 @@
                 {
                   "department": "Service",
                   "key": "service",
-                  "summary": "07:00–17:00 Mon–Fri",
+                  "summary": "07:00 AM - 05:00 PM Mon–Fri",
                   "days": [
                     {
                       "day": "Sunday",
@@ -1907,35 +1907,35 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
@@ -1952,7 +1952,7 @@
                 {
                   "department": "Parts",
                   "key": "parts",
-                  "summary": "07:00–17:00 Mon–Fri, 08:00–12:00 Sat",
+                  "summary": "07:00 AM - 05:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
                   "days": [
                     {
                       "day": "Sunday",
@@ -1963,42 +1963,42 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–17:00",
+                      "hours": "07:00 AM - 05:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "17:00",
                       "closed": false
                     },
                     {
                       "day": "Saturday",
-                      "hours": "08:00–12:00",
+                      "hours": "08:00 AM - 12:00 PM",
                       "opensAt": "08:00",
                       "closesAt": "12:00",
                       "closed": false
@@ -2034,7 +2034,7 @@
               "perk2": null,
               "perk3": null,
               "departments": "Sales · Service · Parts",
-              "hours": "Sales: 07:00–19:00 Mon–Fri, 08:00–12:00 Sat\n\nService: 07:00–19:00 Mon–Fri\n\nParts: 07:00–19:00 Mon–Fri, 08:00–12:00 Sat",
+              "hours": "Sales: 07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat\n\nService: 07:00 AM - 07:00 PM Mon–Fri\n\nParts: 07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
               "phone2": null,
               "phone2Url": null,
               "phone3": null,
@@ -2076,7 +2076,7 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–19:00 Mon–Fri, 08:00–12:00 Sat"
+                  "hours": "07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat"
                 },
                 {
                   "name": "Service",
@@ -2084,7 +2084,7 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–19:00 Mon–Fri"
+                  "hours": "07:00 AM - 07:00 PM Mon–Fri"
                 },
                 {
                   "name": "Parts",
@@ -2092,14 +2092,14 @@
                   "phone": null,
                   "phoneUrl": null,
                   "email": null,
-                  "hours": "07:00–19:00 Mon–Fri, 08:00–12:00 Sat"
+                  "hours": "07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat"
                 }
               ],
               "hoursRows": [
                 {
                   "department": "Sales",
                   "key": "sales",
-                  "summary": "07:00–19:00 Mon–Fri, 08:00–12:00 Sat",
+                  "summary": "07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
                   "days": [
                     {
                       "day": "Sunday",
@@ -2110,42 +2110,42 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Saturday",
-                      "hours": "08:00–12:00",
+                      "hours": "08:00 AM - 12:00 PM",
                       "opensAt": "08:00",
                       "closesAt": "12:00",
                       "closed": false
@@ -2155,7 +2155,7 @@
                 {
                   "department": "Service",
                   "key": "service",
-                  "summary": "07:00–19:00 Mon–Fri",
+                  "summary": "07:00 AM - 07:00 PM Mon–Fri",
                   "days": [
                     {
                       "day": "Sunday",
@@ -2166,35 +2166,35 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
@@ -2211,7 +2211,7 @@
                 {
                   "department": "Parts",
                   "key": "parts",
-                  "summary": "07:00–19:00 Mon–Fri, 08:00–12:00 Sat",
+                  "summary": "07:00 AM - 07:00 PM Mon–Fri, 08:00 AM - 12:00 PM Sat",
                   "days": [
                     {
                       "day": "Sunday",
@@ -2222,42 +2222,42 @@
                     },
                     {
                       "day": "Monday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Tuesday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Wednesday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Thursday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Friday",
-                      "hours": "07:00–19:00",
+                      "hours": "07:00 AM - 07:00 PM",
                       "opensAt": "07:00",
                       "closesAt": "19:00",
                       "closed": false
                     },
                     {
                       "day": "Saturday",
-                      "hours": "08:00–12:00",
+                      "hours": "08:00 AM - 12:00 PM",
                       "opensAt": "08:00",
                       "closesAt": "12:00",
                       "closed": false
@@ -2400,71 +2400,105 @@
                     "snapshot": {
                       "listings": [
                         {
-                          "slug": "8-new-blower-motor",
-                          "href": "products/8-new-blower-motor",
-                          "title": "New blower motor",
-                          "price": "$0",
-                          "facts": [],
-                          "image": null
-                        },
-                        {
-                          "slug": "8-capacity-tj-5000-off-highway-dot",
-                          "href": "products/8-capacity-tj-5000-off-highway-dot",
-                          "title": "Capacity TJ 5000 (OFF-HIGHWAY & DOT)",
-                          "price": "$0",
+                          "slug": "8-2027-international-hv",
+                          "href": "products/8-2027-international-hv",
+                          "title": "2027 INTERNATIONAL HV",
+                          "price": "$199,500",
                           "facts": [
                             {
-                              "label": "Make",
-                              "value": "Capacity"
+                              "label": "Condition",
+                              "value": "New"
                             },
                             {
-                              "label": "Model",
-                              "value": "TJ 5000 (OFF-HIGHWAY & DOT)"
+                              "label": "Transmission",
+                              "value": "Automatic"
+                            },
+                            {
+                              "label": "Fuel Type",
+                              "value": "Diesel"
                             }
                           ],
                           "image": {
-                            "src": "preview/47/c1__preview.jpg",
-                            "alt": "Capacity TJ 5000 (OFF-HIGHWAY & DOT)",
+                            "src": "https://vendure.buzznerdrv.com/assets/preview/97/dms-11058314718__preview.jpg",
+                            "alt": "2027 INTERNATIONAL HV",
                             "width": 600,
                             "height": 400
                           }
                         },
                         {
-                          "slug": "8-hyundai-48",
-                          "href": "products/8-hyundai-48",
-                          "title": "Hyundai 48\"",
-                          "price": "$0",
+                          "slug": "8-2026-international-lt-8",
+                          "href": "products/8-2026-international-lt-8",
+                          "title": "2026 INTERNATIONAL LT",
+                          "price": "$136,960",
                           "facts": [
                             {
-                              "label": "Make",
-                              "value": "Test"
+                              "label": "Condition",
+                              "value": "New"
+                            },
+                            {
+                              "label": "Year",
+                              "value": "2026"
+                            },
+                            {
+                              "label": "Fuel Type",
+                              "value": "Diesel"
                             }
                           ],
                           "image": {
-                            "src": "preview/70/c1__02__preview.jpg",
-                            "alt": "Hyundai 48\"",
+                            "src": "https://vendure.buzznerdrv.com/assets/preview/01/1__preview.jpeg",
+                            "alt": "2026 INTERNATIONAL LT",
                             "width": 600,
                             "height": 400
                           }
                         },
                         {
-                          "slug": "8-international-workstar",
-                          "href": "products/8-international-workstar",
-                          "title": "INTERNATIONAL WORKSTAR",
-                          "price": "$0",
+                          "slug": "8-2021-international-lt-2",
+                          "href": "products/8-2021-international-lt-2",
+                          "title": "2021 INTERNATIONAL LT",
+                          "price": "$54,900",
                           "facts": [
                             {
-                              "label": "Make",
-                              "value": "INTERNATIONAL"
+                              "label": "Fuel Type",
+                              "value": "Diesel"
+                            },
+                            {
+                              "label": "Condition",
+                              "value": "Used"
                             },
                             {
                               "label": "Model",
-                              "value": "WORKSTAR"
+                              "value": "LT"
                             }
                           ],
                           "image": {
-                            "src": "preview/94/productdetail_gallery_workstar2_dt_1280x450__preview.jpg",
-                            "alt": "INTERNATIONAL WORKSTAR",
+                            "src": "https://vendure.buzznerdrv.com/assets/preview/49/dms-11014940510__02__preview.jpg",
+                            "alt": "2021 INTERNATIONAL LT",
+                            "width": 600,
+                            "height": 400
+                          }
+                        },
+                        {
+                          "slug": "8-2027-international-mv-5",
+                          "href": "products/8-2027-international-mv-5",
+                          "title": "2027 INTERNATIONAL MV",
+                          "price": "$116,900",
+                          "facts": [
+                            {
+                              "label": "Condition",
+                              "value": "New"
+                            },
+                            {
+                              "label": "Transmission",
+                              "value": "Automatic"
+                            },
+                            {
+                              "label": "Fuel Type",
+                              "value": "Diesel"
+                            }
+                          ],
+                          "image": {
+                            "src": "https://vendure.buzznerdrv.com/assets/preview/3b/dms-11020693232__preview.jpg",
+                            "alt": "2027 INTERNATIONAL MV",
                             "width": 600,
                             "height": 400
                           }
