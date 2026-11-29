@@ -982,6 +982,7 @@
               "ref": null,
               "url": null,
               "newTab": false,
+              "showIcon": true,
               "icon": null,
               "children": [
                 {
@@ -1011,12 +1012,11 @@
                   "ref": null,
                   "url": "https://www.sunstatebuscenters.com/",
                   "newTab": true,
+                  "showIcon": true,
                   "icon": null,
-                  "children": [],
-                  "showIcon": true
+                  "children": []
                 }
-              ],
-              "showIcon": true
+              ]
             }
           ]
         },
@@ -1312,9 +1312,10 @@
                   "type": "url",
                   "ref": null,
                   "url": "https://sunstateinternationaltrucks.hireology.careers/",
-                  "newTab": false,
+                  "newTab": true,
                   "icon": null,
-                  "children": []
+                  "children": [],
+                  "showIcon": true
                 }
               ]
             },
