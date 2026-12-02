@@ -1,10 +1,133 @@
 {
-  "mode": "opt-out",
+  "mode": "opt-in",
   "version": 1,
   "gcmEnabled": true,
   "layout": "banner",
   "position": "bottom",
   "primaryColor": "#ff7144",
   "buttonTextColor": "#ffffff",
-  "fontSize": 16
+  "fontSize": 16,
+  "cookies": [
+    {
+      "id": "ck_bz_consent",
+      "name": "bz_consent",
+      "domain": "",
+      "duration": "1 year",
+      "description": "Stores the visitor's cookie consent choices for this site.",
+      "category": "essential",
+      "pattern": "",
+      "httpOnly": false,
+      "enabled": true
+    },
+    {
+      "id": "ck_bz_vid",
+      "name": "bz_vid",
+      "domain": "",
+      "duration": "1 year",
+      "description": "Identifies a returning visitor so this site can count unique visits.",
+      "category": "analytics",
+      "pattern": "",
+      "httpOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ck_bz_sid",
+      "name": "bz_sid",
+      "domain": "",
+      "duration": "30 minutes",
+      "description": "Groups the pages a visitor views in one visit.",
+      "category": "analytics",
+      "pattern": "",
+      "httpOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ck_ga",
+      "name": "_ga",
+      "domain": ".google-analytics.com",
+      "duration": "2 years",
+      "description": "Google Analytics cookie used to distinguish unique users.",
+      "category": "analytics",
+      "pattern": "google-analytics.com|googletagmanager.com|analytics.google.com|stats.g.doubleclick.net",
+      "httpOnly": false,
+      "enabled": true
+    },
+    {
+      "id": "ck_gid",
+      "name": "_gid",
+      "domain": ".google-analytics.com",
+      "duration": "1 day",
+      "description": "Google Analytics cookie used to distinguish users.",
+      "category": "analytics",
+      "pattern": "",
+      "httpOnly": false,
+      "enabled": true
+    },
+    {
+      "id": "ck_hjsessionuser",
+      "name": "_hjSessionUser",
+      "domain": ".hotjar.com",
+      "duration": "1 year",
+      "description": "Hotjar cookie set when a user first lands on a page.",
+      "category": "analytics",
+      "pattern": "hotjar.com",
+      "httpOnly": false,
+      "enabled": true
+    },
+    {
+      "id": "ck_fbp",
+      "name": "_fbp",
+      "domain": "",
+      "duration": "3 months",
+      "description": "Meta (Facebook) Pixel cookie used to deliver and measure advertising.",
+      "category": "marketing",
+      "pattern": "connect.facebook.net|facebook.com/tr",
+      "httpOnly": false,
+      "enabled": true
+    },
+    {
+      "id": "ck_gcl_au",
+      "name": "_gcl_au",
+      "domain": "",
+      "duration": "3 months",
+      "description": "Google Ads / DoubleClick conversion cookie.",
+      "category": "marketing",
+      "pattern": "googleadservices.com|googlesyndication.com|doubleclick.net|google.com/ads",
+      "httpOnly": false,
+      "enabled": true
+    },
+    {
+      "id": "ck_uag4lmw6",
+      "name": "PHPSESSID",
+      "domain": "",
+      "duration": "session",
+      "description": "This cookie is native to PHP applications. The cookie stores and identifies a user's unique session ID to manage user sessions on the website. The cookie is a session cookie and will be deleted when all the browser windows are closed.",
+      "category": "essential",
+      "pattern": "",
+      "httpOnly": false,
+      "enabled": true
+    },
+    {
+      "id": "ck_iy9euwx8",
+      "name": "cookie-law-info",
+      "domain": "",
+      "duration": "1 years",
+      "description": "Stores the user's cookie consent preferences.",
+      "category": "essential",
+      "pattern": "",
+      "httpOnly": false,
+      "enabled": true
+    },
+    {
+      "id": "ck_dgx2hba8",
+      "name": "_ckyGcm",
+      "domain": "",
+      "duration": "1 years",
+      "description": "Stores the Google Consent Mode state used by Buzznerd consent.",
+      "category": "essential",
+      "pattern": "",
+      "httpOnly": false,
+      "enabled": true
+    }
+  ]
 }
