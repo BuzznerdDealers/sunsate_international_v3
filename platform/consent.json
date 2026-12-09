@@ -51,7 +51,7 @@
       "category": "analytics",
       "pattern": "google-analytics.com|googletagmanager.com|analytics.google.com|stats.g.doubleclick.net",
       "httpOnly": false,
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "ck_gid",
@@ -62,7 +62,7 @@
       "category": "analytics",
       "pattern": "",
       "httpOnly": false,
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "ck_hjsessionuser",
