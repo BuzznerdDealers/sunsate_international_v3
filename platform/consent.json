@@ -65,17 +65,6 @@
       "enabled": false
     },
     {
-      "id": "ck_hjsessionuser",
-      "name": "_hjSessionUser",
-      "domain": ".hotjar.com",
-      "duration": "1 year",
-      "description": "Hotjar cookie set when a user first lands on a page.",
-      "category": "analytics",
-      "pattern": "hotjar.com",
-      "httpOnly": false,
-      "enabled": false
-    },
-    {
       "id": "ck_fbp",
       "name": "_fbp",
       "domain": "",
@@ -94,39 +83,6 @@
       "description": "Google Ads / DoubleClick conversion cookie.",
       "category": "marketing",
       "pattern": "googleadservices.com|googlesyndication.com|doubleclick.net|google.com/ads",
-      "httpOnly": false,
-      "enabled": true
-    },
-    {
-      "id": "ck_uag4lmw6",
-      "name": "PHPSESSID",
-      "domain": "",
-      "duration": "session",
-      "description": "This cookie is native to PHP applications. The cookie stores and identifies a user's unique session ID to manage user sessions on the website. The cookie is a session cookie and will be deleted when all the browser windows are closed.",
-      "category": "essential",
-      "pattern": "",
-      "httpOnly": false,
-      "enabled": true
-    },
-    {
-      "id": "ck_iy9euwx8",
-      "name": "cookie-law-info",
-      "domain": "",
-      "duration": "1 years",
-      "description": "Stores the user's cookie consent preferences.",
-      "category": "essential",
-      "pattern": "",
-      "httpOnly": false,
-      "enabled": true
-    },
-    {
-      "id": "ck_dgx2hba8",
-      "name": "_ckyGcm",
-      "domain": "",
-      "duration": "1 years",
-      "description": "Stores the Google Consent Mode state used by Buzznerd consent.",
-      "category": "essential",
-      "pattern": "",
       "httpOnly": false,
       "enabled": true
     }
