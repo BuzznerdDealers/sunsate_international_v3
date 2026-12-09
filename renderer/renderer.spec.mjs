@@ -2300,72 +2300,13 @@ test('a staff member\'s phone carries their department code when the data has on
   assert.equal((html.match(/data-bz-department/g) || []).length, 1);
 });
 
-test('post-feed renders snippets, hides when empty, and pages', () => {
-  const feed = (config, snapshot, ctx = CTX) =>
-    renderDocument(
-      {
-        nodes: [
-          {
-            id: 's',
-            type: 'section',
-            props: {},
-            children: [
-              {
-                id: 'r',
-                type: 'row',
-                props: {},
-                children: [
-                  {
-                    id: 'c',
-                    type: 'column',
-                    props: { span: 12 },
-                    children: [{ id: 'w', type: 'widget', props: { widget: 'post-feed', config, snapshot } }],
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-      ctx,
-    );
-
-  const post = {
-    slug: 'a',
-    href: '/blog/a',
-    title: 'A post',
-    excerpt: 'Short.',
-    date: '2026-10-28',
-    image: null,
-    tags: [
-      { label: 'Sleeper', href: '/blog/tag/sleeper' },
-      { label: 'Day Cab', href: '/blog/tag/day-cab' },
-    ],
-  };
-  const full = feed({ heading: 'Latest' }, { heading: 'Latest', posts: [post], page: 1, pageCount: 1, viewAllHref: '/blog' });
-  assert.match(full, /class="bz-card__t" href="\/blog\/a"/);
-  assert.match(full, /href="\/blog\/tag\/sleeper"/);
-  assert.match(full, /Oct 28, 2026/);
-  assert.match(full, /View all posts/);
-
-  const paged = feed({}, { posts: [post], page: 2, pageCount: 3, viewAllHref: null });
-  assert.match(paged, /\?page=1/);
-  assert.match(paged, /\?page=3/);
-  assert.doesNotMatch(paged, /View all posts/);
-
-  // The Carousel layout declares the behaviour and brings its own previous/next controls.
-  const car = feed({ layout: 'carousel' }, { posts: [post], page: 1, pageCount: 1, viewAllHref: null });
-  assert.match(car, /data-bz-behavior="carousel"/);
-  assert.match(car, /data-bz-part="prev"/);
-  assert.match(car, /data-bz-part="next"/);
-  assert.doesNotMatch(full, /data-bz-behavior/);
-
-  // Nothing live: the section is hidden, not drawn empty.
-  assert.match(feed({}, { posts: [] }), /data-bz-widget="post-feed"[^>]*hidden/);
-  // The Blog tag template keeps an explanation instead.
-  assert.match(feed({ emptyMessage: 'No posts tagged here' }, { posts: [] }), /No posts tagged here/);
-  // Before the browser has read the address there is nothing true to say, so it stays hidden.
-  assert.match(feed({ emptyMessage: 'No posts tagged {tag}' }, null), /data-bz-widget="post-feed"[^>]*hidden/);
+test('a retired post widget left on a page draws nothing', () => {
+  // Posts are files again; a /blog page made while the live-post widgets existed may still
+  // place one, and it must not print the widget's name on the live site.
+  for (const widget of ['post-feed', 'post-article']) {
+    const html = renderDocument({ nodes: [{ id: 'w', type: 'widget', props: { widget, config: { heading: 'Latest' } } }] }, CTX);
+    assert.doesNotMatch(html, /post-feed|post-article|Latest/);
+  }
 });
 
 test('hours renders one table per public department', () => {
@@ -3798,7 +3739,7 @@ test('consent settings fail closed and offer every category a provider needs', (
   assert.equal(consentConfig(withConsent({ mode: 'opt-out' })).mode, 'opt-out');
   assert.equal(consentCategoryOf({}), 'analytics', 'an unclassified provider is gated, not let through');
   assert.equal(consentCategoryOf({ consentCategory: 'Bad Value"' }), 'analytics');
-  const c = consentConfig(withConsent({ mode: 'opt-in', categories: ['analytics'] }, [{ ...oneProvider, consentCategory: 'marketing' }]));
+  const c = consentConfig(withConsent({ mode: 'opt-in', categories: ['analytics'], cookies: [] }, [{ ...oneProvider, consentCategory: 'marketing' }]));
   assert.deepEqual(c.categories, ['analytics', 'marketing']);
   assert.equal(c.categoryText.marketing.label, 'Marketing');
   assert.equal(c.expiryDays, 365, 'the BZNrd Consent default');
@@ -3879,19 +3820,29 @@ test('the gate: a stored choice is honoured, and a new settings version asks aga
   assert.equal(bumped.needsChoice(), true);
 });
 
-test('the gate: Global Privacy Control opts a new visitor out; a later explicit choice is honoured (as the plugin does)', () => {
+test('the gate: Global Privacy Control opts a new visitor out, overrides an earlier Accept, and honours a choice made with it on', () => {
   const fresh = runGate({ mode: 'opt-out' }, { gpc: true }).api;
   assert.equal(fresh.allowed('analytics'), false);
   assert.equal(fresh.allowed('essential'), true);
   assert.equal(fresh.needsChoice(), false, 'the browser already answered; no banner is pushed at the visitor');
-  const chose = runGate({ mode: 'opt-out' }, { gpc: true, cookie: stored({ analytics: true }) }).api;
-  assert.equal(chose.allowed('analytics'), true, 'the visitor accepted after the opt-out was recorded');
+  const before = runGate({ mode: 'opt-out' }, { gpc: true, cookie: stored({ analytics: true }) }).api;
+  assert.equal(before.allowed('analytics'), false, 'an Accept from before the signal is set aside (CCPA §7025)');
+  assert.equal(before.record(), null);
+  const withIt = `bz_consent=${encodeURIComponent(JSON.stringify({ v: 1, c: { analytics: true }, t: 1, g: 1 }))}`;
+  const chose = runGate({ mode: 'opt-out' }, { gpc: true, cookie: withIt }).api;
+  assert.equal(chose.allowed('analytics'), true, 'the visitor accepted with the signal on, after the opt-out was recorded');
+  const { api, jar } = runGate({ mode: 'opt-in' }, { gpc: true });
+  api.set({ analytics: true }, 'custom');
+  assert.match(decodeURIComponent(jar()), /"g":1/, 'a choice made with GPC on is marked');
+  const plain = runGate({ mode: 'opt-in' });
+  plain.api.set({ analytics: true }, 'custom');
+  assert.doesNotMatch(decodeURIComponent(plain.jar()), /"g":/);
 });
 
 test('the gate: set() stores the choice, announces it, and reloads only on a withdrawal', () => {
   const { api, events, win, jar } = runGate({ mode: 'opt-out' });
   api.set({ analytics: true, marketing: false });
-  assert.match(decodeURIComponent(jar()), /"c":\{"analytics":true,"marketing":false\}/);
+  assert.match(decodeURIComponent(jar()), /"c":\{"analytics":true,"marketing":false[,}]/);
   assert.equal(api.allowed('marketing'), false);
   assert.equal(events.at(-1).withdrawn, false);
   assert.equal(win.reloaded, undefined);
@@ -3935,7 +3886,8 @@ test('the gate: activate() runs each allowed tag once, and withdrawing a categor
 
 /* -------------------------------------------- cookie consent: BZNrd parity */
 
-import { gateMarkup, DEFAULT_COOKIES } from './consent.mjs';
+import { gateMarkup, DEFAULT_COOKIES, classifyUrl } from './consent.mjs';
+import { video } from './html.mjs';
 
 test('consent defaults follow the BZNrd Consent plugin', () => {
   const c = consentConfig(withConsent({ mode: 'opt-in' }, []));
@@ -3954,6 +3906,7 @@ test('consent defaults follow the BZNrd Consent plugin', () => {
   assert.equal(c.autoclear, true);
   assert.equal(c.logging, true);
   assert.equal(c.logUrl, '/store/api/consent-log');
+  assert.equal(c.syncUrl, '/store/api/consent-sync');
   assert.equal(c.text.acceptAll, 'Accept All');
   assert.equal(c.text.preferences, 'Customize');
   assert.equal(c.text.save, 'Save My Preferences');
@@ -3961,7 +3914,7 @@ test('consent defaults follow the BZNrd Consent plugin', () => {
   assert.equal(c.text.settingsButton, 'Manage consent');
   assert.match(c.text.prefsIntro, /under each consent category/);
   assert.equal(c.text.dnsLabel, 'Do Not Sell or Share My Personal Information');
-  assert.deepEqual(c.categories, ['analytics', 'marketing']);
+  assert.deepEqual(c.categories, ['analytics', 'marketing', 'functional'], 'the starter register files the video and map players under Functional');
   assert.equal(c.categoryText.essential.label, 'Essential');
 });
 
@@ -3986,17 +3939,25 @@ test('consent appearance settings are kept only when safe to write into a style 
 });
 
 /** The built-in embed rules, which sit after whatever the register names. */
-const EMBED_NEEDLES = ['youtube.com', 'player.vimeo.com'];
 
 test('the default cookie register declares the consent cookie and blocks the common trackers', () => {
   const c = consentConfig(withConsent({ mode: 'opt-in' }, []));
   assert.equal(c.cookies.length, DEFAULT_COOKIES.length);
   assert.equal(c.cookies.find((k) => k.name === 'bz_consent').category, 'essential');
-  assert.deepEqual(c.providers.map((p) => p.category), ['analytics', 'analytics', 'marketing', 'marketing', 'marketing', 'marketing'], 'four register rules, then the built-in YouTube and Vimeo embed rules');
+  assert.deepEqual(
+    c.providers.map((p) => p.category),
+    ['analytics', 'analytics', 'marketing', 'marketing', 'functional', 'functional', 'functional'],
+    'every rule is a register row: GA, Hotjar, Meta, Google Ads, then YouTube, Vimeo and Google Maps',
+  );
+  assert.deepEqual(c.exempt, [], 'the starter register exempts nothing');
   assert.ok(c.providers.some((p) => p.needles.includes('connect.facebook.net')));
+  assert.ok(c.providers.some((p) => p.needles.includes('youtube-nocookie.com')), 'the video block\'s own player host is in the register');
   assert.equal(c.clearMap.some((m) => m.name === 'bz_consent'), false, 'essential is never cleared');
-  assert.equal(c.clearMap.some((m) => m.name === 'bz_vid'), false, 'HttpOnly is never cleared');
+  assert.ok(c.clearMap.some((m) => m.name === 'bz_vid' && m.category === 'analytics'), 'written in the browser, so cleared from it');
+  assert.equal(c.clearMap.some((m) => m.name === 'bn_visitor'), false, 'HttpOnly is never cleared from the browser');
   assert.ok(c.clearMap.some((m) => m.name === '_ga' && m.category === 'analytics'));
+  assert.ok(c.clearMap.some((m) => m.name === '_ga_*'), 'GA4 property cookies by prefix');
+  assert.equal(c.cookies.find((k) => k.name === '_ga').domain, '', 'set on the dealer\'s own domain');
 });
 
 test("a dealer's register replaces the default, normalises patterns, and offers its categories", () => {
@@ -4014,10 +3975,11 @@ test("a dealer's register replaces the default, normalises patterns, and offers 
   assert.deepEqual(c.cookies.map((k) => k.id), ['a', 'b', 'c']);
   assert.equal(c.cookies[0].pattern, 'widget.example.com|cdn.chat.example');
   assert.deepEqual(c.categories, ['analytics', 'functional', 'marketing']);
-  assert.deepEqual(c.defaultOn, ['functional']);
-  assert.deepEqual(c.providers.filter((p) => !EMBED_NEEDLES.some((n) => p.needles.includes(n))), [{ needles: ['widget.example.com', 'cdn.chat.example'], category: 'functional' }], 'a disabled cookie blocks nothing');
+  assert.deepEqual(c.defaultOn, [], 'opt-in pre-ticks nothing');
+  assert.deepEqual(consentConfig(withConsent({ mode: 'opt-out', categories: ['analytics'], defaultOn: ['functional', 'nope', 'essential'], cookies: [{ name: 'chat', category: 'functional' }] }, [])).defaultOn, ['functional'], 'opt-out keeps valid, non-essential defaults');
+  assert.deepEqual(c.providers, [{ needles: ['widget.example.com', 'cdn.chat.example'], category: 'functional' }], 'a disabled cookie blocks nothing, and nothing is blocked that the register does not name');
   assert.deepEqual(c.clearMap, [{ name: 'chat_id', domain: '', category: 'functional' }]);
-  assert.deepEqual(consentConfig(withConsent({ mode: 'opt-in', cookies: [] }, [])).providers.filter((p) => !EMBED_NEEDLES.some((n) => p.needles.includes(n))), [], 'an empty register is allowed');
+  assert.deepEqual(consentConfig(withConsent({ mode: 'opt-in', cookies: [] }, [])).providers, [], 'an empty register is allowed');
 });
 
 test('gateMarkup holds back matching scripts and iframes in dealer markup, and nothing else', () => {
@@ -4065,8 +4027,8 @@ test('the gate: a script injected at runtime is held until its category is allow
   const { api, doc } = runGate({ mode: 'opt-in' }, { providers: [], tags });
   const s = doc.createElement('script');
   s.src = 'https://connect.facebook.net/en_US/fbevents.js';
-  assert.equal(s.type, 'text/plain', 'set as a property, which a real element reflects');
   assert.equal(s.attrs['data-bz-consent'], 'marketing');
+  assert.equal(s.attrs['data-bz-held'], '1', 'held as the page\'s own element, not turned into text/plain');
   assert.equal(s.attrs.src, undefined, 'the real src is never set');
   const t = doc.createElement('script');
   t.setAttribute('src', 'https://www.googletagmanager.com/gtm.js?id=G');
@@ -4176,8 +4138,9 @@ test('a category the dealer marked necessary is always on, never blocked and nev
     ],
   }, []));
   assert.deepEqual(c.necessaryCategories, ['functional']);
-  assert.deepEqual(c.defaultOn, ['analytics'], 'necessary is on anyway');
-  assert.deepEqual(c.providers.filter((p) => !EMBED_NEEDLES.some((n) => p.needles.includes(n))).map((p) => p.category), ['analytics']);
+  assert.deepEqual(c.defaultOn, [], 'opt-in pre-ticks nothing, and necessary is on anyway');
+  assert.deepEqual(c.providers.map((p) => p.category), ['analytics']);
+  assert.deepEqual(c.exempt, [{ needles: ['chat.example'], category: 'functional' }], 'its patterns are exempt from blocking');
   assert.deepEqual(c.clearMap.map((m) => m.name), ['_ga']);
   const { api, jar } = runGate({ mode: 'opt-in', categories: ['functional', 'analytics'], necessaryCategories: ['functional'] }, { providers: [] });
   assert.equal(api.allowed('functional'), true);
@@ -4186,9 +4149,22 @@ test('a category the dealer marked necessary is always on, never blocked and nev
   assert.match(decodeURIComponent(jar()), /"functional":true/, 'a reject still records a necessary category as on');
 });
 
-test('consent can be remembered for up to ten years, as in the plugin', () => {
-  assert.equal(consentConfig(withConsent({ mode: 'opt-in', expiryDays: 3650 }, [])).expiryDays, 3650);
-  assert.equal(consentConfig(withConsent({ mode: 'opt-in', expiryDays: 3651 }, [])).expiryDays, 365);
+test('a choice is remembered for at most a year', () => {
+  assert.equal(consentConfig(withConsent({ mode: 'opt-in', expiryDays: 180 }, [])).expiryDays, 180);
+  assert.equal(consentConfig(withConsent({ mode: 'opt-in', expiryDays: 365 }, [])).expiryDays, 365);
+  assert.equal(consentConfig(withConsent({ mode: 'opt-in', expiryDays: 3650 }, [])).expiryDays, 365, 'a longer stored value falls back to a year');
+});
+
+test('analytics, marketing and every provider category can never be marked necessary', () => {
+  const c = consentConfig(withConsent({
+    mode: 'opt-in',
+    categories: ['functional', 'analytics', 'marketing', 'stats'],
+    necessaryCategories: ['analytics', 'marketing', 'functional', 'stats'],
+    cookies: [],
+  }, [{ ...oneProvider, consentCategory: 'stats' }]));
+  assert.deepEqual(c.necessaryCategories, ['functional']);
+  const { api } = runGate({ mode: 'opt-in', categories: ['analytics'], necessaryCategories: ['analytics'] }, { providers: [] });
+  assert.equal(api.allowed('analytics'), false, 'a file that says otherwise fails closed');
 });
 
 test('the gate: revoking a category that was granted reloads, even if nothing of it ran yet', () => {
@@ -4269,23 +4245,98 @@ test('featured inventory: layout "carousel" binds the carousel behaviour with co
 
 /* ------------------------------------ cookie consent: built-in embed rules */
 
-test('consent: YouTube and Vimeo embeds are held back under opt-in even with the default register', () => {
-  const cfg = { platformConsent: { mode: 'opt-in' } };
-  const yt = gateMarkup('<iframe src="https://www.youtube-nocookie.com/embed/abc123def45?rel=0" title="x"></iframe>', cfg);
-  assert.match(yt, /src="about:blank"/);
-  assert.match(yt, /data-bz-consent="marketing"/);
-  assert.match(yt, /data-bz-src="https:\/\/www\.youtube-nocookie\.com\/embed\/abc123def45\?rel=0"/);
-  assert.match(gateMarkup('<iframe src="https://player.vimeo.com/video/123456?dnt=1"></iframe>', cfg), /data-bz-consent="marketing"/);
-  assert.equal(consentConfig(cfg).providers.some((p) => p.needles.includes('youtube.com')), true);
+/* The video block's player is youtube-nocookie.com. Every row of this table was
+ * a reported bug: with a hard-coded Marketing rule, the clip stayed blocked
+ * wherever the dealer filed YouTube. The register now decides alone. */
+const ytRow = (category, pattern = 'youtube.com|youtube-nocookie.com|youtu.be|ytimg.com') => ({
+  id: 'ck_youtube', name: 'YSC', category, pattern, enabled: true,
+});
+const withYoutube = (rows, extra = {}) => withConsent({ mode: 'opt-in', categories: ['functional', 'analytics', 'marketing'], cookies: rows, ...extra }, []);
+const held = (html, cfg) => (gateMarkup(html, cfg).match(/data-bz-consent="([^"]+)"/) || [])[1] || null;
+
+test('consent: the video block is held under whatever category the register files YouTube in', () => {
+  const clip = video('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  assert.match(clip, /youtube-nocookie\.com\/embed\//);
+  assert.equal(held(clip, withConsent({ mode: 'opt-in' }, [])), 'functional', 'the starter register');
+  assert.equal(held(clip, withYoutube([ytRow('marketing')])), 'marketing', 'moved to Marketing');
+  assert.equal(held(clip, withYoutube([ytRow('essential')])), null, 'filed as Essential: never blocked');
+  assert.equal(held(clip, withYoutube([ytRow('functional')], { necessaryCategories: ['functional'] })), null, 'a category marked always active');
+  assert.equal(held(clip, withYoutube([ytRow('essential', 'https://www.youtube-nocookie.com/')])), null, 'an exempt pattern exempts every URL containing it');
+  assert.equal(held(clip, withYoutube([])), null, 'a register that does not name YouTube blocks nothing — no rule lives in code');
+  assert.equal(held(video('https://vimeo.com/123456789'), withConsent({ mode: 'opt-in' }, [])), 'functional');
+  assert.equal(held('<iframe src="https://www.google.com/maps/embed?pb=x"></iframe>', withConsent({ mode: 'opt-in' }, [])), 'functional');
+  const html = '<iframe src="https://www.youtube.com/embed/abc123def45"></iframe>';
+  assert.equal(gateMarkup(html, { platformConsent: { mode: 'off' } }), html, 'consent off changes nothing');
 });
 
-test('consent: a register rule or a necessary category overrides the built-in embed rule; off changes nothing', () => {
-  const own = { platformConsent: { mode: 'opt-in', cookies: [{ name: 'YSC', category: 'analytics', pattern: 'youtube.com' }] } };
-  assert.match(gateMarkup('<iframe src="https://www.youtube.com/embed/abc123def45"></iframe>', own), /data-bz-consent="analytics"/);
-  const kept = { platformConsent: { mode: 'opt-in', cookies: [{ name: 'YSC', category: 'essential', pattern: 'youtube.com' }] } };
-  assert.doesNotMatch(gateMarkup('<iframe src="https://www.youtube.com/embed/abc123def45"></iframe>', kept), /data-bz-consent/);
-  const html = '<iframe src="https://www.youtube.com/embed/abc123def45"></iframe>';
-  assert.equal(gateMarkup(html, { platformConsent: { mode: 'off' } }), html);
+test('consent: the longest matching pattern decides, and an exempt one wins a tie', () => {
+  const cfg = withConsent({ mode: 'opt-in' }, []);
+  assert.equal(held('<script async src="https://www.googletagmanager.com/gtag/js?id=AW-123"></script>', cfg), 'marketing', 'Google Ads, not Analytics');
+  assert.equal(held('<script async src="https://www.googletagmanager.com/gtag/js?id=G-123"></script>', cfg), 'analytics');
+  const c = consentConfig(cfg);
+  assert.equal(classifyUrl('https://www.googletagmanager.com/gtag/js?id=AW-1', c), 'marketing');
+  const tie = consentConfig(withConsent({
+    mode: 'opt-in',
+    cookies: [
+      { name: '_fbp', category: 'marketing', pattern: 'connect.facebook.net' },
+      { name: 'fb_login', category: 'essential', pattern: 'connect.facebook.net' },
+    ],
+  }, []));
+  assert.equal(classifyUrl('https://connect.facebook.net/en_US/sdk.js', tie), '', 'declared necessary by the dealer');
+  const longer = consentConfig(withConsent({
+    mode: 'opt-in',
+    cookies: [
+      { name: 'yt', category: 'essential', pattern: 'youtube.com' },
+      { name: 'ytnc', category: 'functional', pattern: 'youtube-nocookie.com' },
+    ],
+  }, []));
+  assert.equal(classifyUrl('https://www.youtube-nocookie.com/embed/x', longer), 'functional', 'a different, longer pattern still applies');
+  assert.equal(classifyUrl('https://www.youtube.com/embed/x', longer), '');
+});
+
+test('consent: the gate classifies URLs exactly as the build does', () => {
+  const consent = { mode: 'opt-in', cookies: [
+    { name: 'ga', category: 'analytics', pattern: 'googletagmanager.com' },
+    { name: 'ads', category: 'marketing', pattern: 'googletagmanager.com/gtag/js?id=AW-' },
+    { name: 'ok', category: 'essential', pattern: 'googletagmanager.com/gtag/js?id=AW-SAFE' },
+  ] };
+  const { api } = runGate(consent, { providers: [] });
+  const c = consentConfig(withConsent(consent, []));
+  for (const url of [
+    'https://www.googletagmanager.com/gtm.js?id=GTM-1',
+    'https://www.googletagmanager.com/gtag/js?id=AW-1',
+    'https://www.googletagmanager.com/gtag/js?id=AW-SAFE',
+    'https://example.com/own.js',
+  ]) {
+    assert.equal(api.match(url), classifyUrl(url, c), url);
+  }
+});
+
+test('consent: a tracking pixel image is held without a src, other images are untouched', () => {
+  const cfg = withConsent({ mode: 'opt-in' }, []);
+  const out = gateMarkup('<img height="1" src="https://www.facebook.com/tr?id=1&ev=PageView"><img src="/media/truck.jpg" alt="t">', cfg);
+  assert.match(out, /<img height="1" data-bz-consent="marketing" data-bz-src="https:\/\/www\.facebook\.com\/tr\?id=1&ev=PageView">/);
+  assert.match(out, /<img src="\/media\/truck\.jpg" alt="t">/);
+});
+
+test('the gate: a script the page created keeps its own element, so its onload still fires', () => {
+  const tags = [];
+  const { api, doc } = runGate({ mode: 'opt-in' }, { providers: [], tags });
+  const s = doc.createElement('script');
+  const onload = () => {};
+  s.onload = onload;
+  s.setAttribute('data-key', 'abc');
+  s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  tags.push(s);
+  api.set({ marketing: true }, 'custom');
+  assert.equal(s.attrs.src, 'https://connect.facebook.net/en_US/fbevents.js', 'given its src in place');
+  assert.equal(s.onload, onload);
+  assert.equal(s.attrs['data-key'], 'abc');
+});
+
+test('the gate: a cookie name ending in * clears every cookie with that prefix', () => {
+  const { jar } = runGate({ mode: 'opt-in' }, { providers: [], cookie: '_ga_ABC123=1; _ga=2; _gab=3; theme=dark' });
+  assert.equal(jar(), '_gab=3; theme=dark');
 });
 
 test('consent: the gate source guards iframe src assignment at runtime', () => {

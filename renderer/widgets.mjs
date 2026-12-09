@@ -28,8 +28,6 @@ function shell(widget, config, inner, opts = {}) {
     'data-bz-widget': widget,
     'data-bz-config': JSON.stringify(config || {}),
     'data-bz-hydrate': opts.hydrate === false ? null : true,
-    'data-bz-behavior': opts.behaviour || null,
-    hidden: opts.hidden ? true : null,
     'data-bz-region': 'widget',
     ...(opts.attrs || {}),
   })}>${inner}</div>`;
@@ -648,111 +646,7 @@ function inventorySearch(config, snapshot, ctx) {
   );
 }
 
-
-/* ---------------------------------------------------------------- post feed */
-
-function feedDay(value) {
-  if (!value) return '';
-  const d = new Date(`${value}T00:00:00Z`);
-  return Number.isNaN(d.getTime())
-    ? ''
-    : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-}
-
-/**
- * One snippet: featured image (or a neutral placeholder), up to two tags that link to
- * their tag page, the title, the excerpt and the date. The card is an <article> with
- * its own links rather than one big anchor, because a tag is itself a link.
- */
-function feedCard(post, ctx) {
-  const url = esc(href(post.href || `/blog/${post.slug}`, ctx));
-  const tags = (post.tags || []).slice(0, 2);
-  return `<li${SLIDE}><article class="bz-card bz-feedpost">${
-    post.image && post.image.src
-      ? `<a class="bz-feedpost__img" href="${url}" tabindex="-1" aria-hidden="true">${image(post.image, { placeholder: 'Photo' })}</a>`
-      : `<a class="bz-feedpost__img bz-feedpost__img--none" href="${url}" tabindex="-1" aria-hidden="true"></a>`
-  }<div class="bz-card__body">${
-    tags.length
-      ? `<span class="bz-feedpost__tags">${join(
-          tags.map((t) => `<a class="bz-chip" href="${esc(href(t.href, ctx))}">${esc(t.label)}</a>`),
-          '',
-        )}</span>`
-      : ''
-  }<a class="bz-card__t" href="${url}"${attrs(tagAttrs('link', 'read-post'))}>${esc(post.title)}</a>${
-    post.excerpt ? `<span class="bz-post__d">${esc(post.excerpt)}</span>` : ''
-  }${post.date ? `<span class="bz-card__m">${esc(feedDay(post.date))}</span>` : ''}</div></article></li>`;
-}
-
-/** Previous/next for the Carousel layout; the carousel behaviour finds them by part. */
-const FEED_CONTROLS =
-  '<div class="bz-feedcar__ctl"><button type="button" class="bz-btn bz-btn--secondary" data-bz-part="prev" aria-label="Previous posts">‹</button><button type="button" class="bz-btn bz-btn--secondary" data-bz-part="next" aria-label="Next posts">›</button></div>';
-
-function feedPager(snapshot, ctx) {
-  if (!snapshot || !(snapshot.pageCount > 1)) return '';
-  const link = (page, label) =>
-    `<a class="bz-btn bz-btn--secondary" rel="${page < snapshot.page ? 'prev' : 'next'}" href="?page=${page}">${label}</a>`;
-  return `<nav class="bz-feedpager" aria-label="Posts pages">${
-    snapshot.page > 1 ? link(snapshot.page - 1, 'Previous') : ''
-  }<span class="bz-feedpager__n">Page ${snapshot.page} of ${snapshot.pageCount}</span>${
-    snapshot.page < snapshot.pageCount ? link(snapshot.page + 1, 'Next') : ''
-  }</nav>`;
-}
-
-/**
- * The Post Feed. Saves its settings and never a list of posts: the snapshot is only
- * what the page shows before the browser asks again, and the browser always asks, so a
- * post published tomorrow appears without anyone editing the page.
- *
- * With nothing to show, the section is hidden — except where the config carries an
- * `emptyMessage` (the Blog tag template), and in the editor, which explains itself.
- */
-function postFeed(config, snapshot, ctx) {
-  const layout = ['cards', 'list', 'carousel'].includes(config.layout) ? config.layout : 'cards';
-  const posts = (snapshot && snapshot.posts) || [];
-  const heading = snapshot && snapshot.heading != null ? snapshot.heading : config.heading || '';
-  const empty = !posts.length;
-  const carousel = layout === 'carousel';
-  let inner = '';
-  if (empty && ctx && ctx.editing) {
-    inner = `${heading ? `<p class="bz-widget__h">${esc(heading)}</p>` : ''}<p class="bz-widget__empty">No live posts match these settings yet. This section is hidden on the live site until one does.</p>`;
-  } else if (empty && config.emptyMessage && snapshot) {
-    const named = String(config.emptyMessage).replace(/\{tag\}/gi, ((snapshot && snapshot.tagLabels) || []).join(', '));
-    inner = `<p class="bz-widget__empty">${esc(named)} <a href="${esc(href('/blog', ctx))}">All posts</a></p>`;
-  } else if (!empty) {
-    const viewAll = snapshot && snapshot.viewAllHref;
-    inner = `${heading ? `<p class="bz-widget__h">${esc(heading)}</p>` : ''}<ul class="bz-grid bz-grid--${
-      layout === 'list' ? 1 : 3
-    } bz-bare"${carousel ? TRACK : ''}>${join(
-      posts.map((p) => feedCard(p, ctx)),
-      '',
-    )}</ul>${carousel ? FEED_CONTROLS : ''}${feedPager(snapshot, ctx)}${
-      viewAll
-        ? `<p><a class="bz-btn bz-btn--secondary" href="${esc(href(viewAll, ctx))}"${attrs(
-            tagAttrs('cta', 'view-all-posts'),
-          )}>${esc(config.viewAllLabel || 'View all posts')}</a></p>`
-        : ''
-    }`;
-  }
-  // Without a snapshot there is nothing true to say yet (a tag page does not know its tag
-  // until the browser reads the address), so the shell stays hidden until it hydrates.
-  const hidden = empty && !(ctx && ctx.editing) && !(config.emptyMessage && snapshot);
-  return shell('post-feed', config, inner, { class: `bz-postfeed--${layout}`, hidden, behaviour: carousel ? 'carousel' : null });
-}
-
-/**
- * The Post page's article. Static markup is only a shell: which post this is comes from
- * the address, so it can only be known in the browser. `client/widgets.js` fills it from
- * the live post — and says "not found" for a draft, an archived or a future-scheduled one.
- */
-function postArticle(config, snapshot, ctx) {
-  return shell(
-    'post-article',
-    config,
-    ctx && ctx.editing
-      ? '<p class="bz-widget__empty">The post’s title, date, author, featured image, tags and content appear here.</p>'
-      : '<p class="bz-widget__empty" data-bz-loading>Loading…</p>',
-  );
-}
+const RETIRED = new Set(['post-feed', 'post-article']);
 
 const PLACEHOLDERS = {
   'locations-map': locationsMap,
@@ -764,8 +658,6 @@ const PLACEHOLDERS = {
   hours,
   'inventory-carousel': inventoryCarousel,
   'inventory-search': inventorySearch,
-  'post-feed': postFeed,
-  'post-article': postArticle,
 };
 
 /**
@@ -784,6 +676,11 @@ export function renderWidget(props, ctx, block) {
       hidden: true,
     })}></div>`;
   }
+
+  // Posts live in site/blog/posts and are built like pages. The live-post widgets that
+  // read them from the platform's database are retired; a page that still places one
+  // (a /blog page made while they existed) draws nothing rather than the widget's name.
+  if (RETIRED.has(widget)) return '';
 
   const config = props.config || {};
   const snapshot = props.snapshot || null;

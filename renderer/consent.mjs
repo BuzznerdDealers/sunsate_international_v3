@@ -9,9 +9,11 @@
 // `consentCategory` its own descriptor declared, which is data, so adding a
 // provider never edits this file (docs/02 invariant 12a). Everything else a
 // page loads from a third party — a pixel pasted into custom code, a chat
-// widget, an embed — is gated by the dealer's cookie register: each cookie may
-// name the script that sets it, and that script is held back until its
-// category is allowed. That is the only reliable way to block a cookie.
+// widget, a video or map embed — is gated by the dealer's cookie register: each
+// cookie may name the script or frame that sets it, and that URL is held back
+// until its category is allowed. That is the only reliable way to block a
+// cookie. The register is the dealer's: the platform only seeds a starter list
+// (`DEFAULT_COOKIES`) they can move, edit or delete, and no rule lives in code.
 //
 // The gate is a small inline script, not a deferred one, because it has to run
 // before the provider tags it unblocks: those tags have a head-placement
@@ -25,9 +27,22 @@ export const CONSENT_MODES = ['off', 'opt-out', 'opt-in'];
 /** The categories offered when the dealer's settings name none. */
 const DEFAULT_CATEGORIES = ['analytics', 'marketing'];
 
-/** The BZNrd Consent plugin's limit: up to ten years. */
-const MAX_EXPIRY_DAYS = 3650;
+/**
+ * The longest a stored choice is kept: a year. The common consent tools default
+ * to twelve months, CNIL recommends six, and California lets a business ask
+ * again after twelve — so a dealer may choose less, never more.
+ */
+export const MAX_EXPIRY_DAYS = 365;
 const DEFAULT_EXPIRY_DAYS = 365;
+
+/**
+ * Categories that can never be marked always active. Measurement and
+ * advertising are the two purposes regulators never accept as strictly
+ * necessary (EDPB cookie banner taskforce 2023, ICO), so a dealer who marked
+ * either would run every tracker in it without asking. Any category an analytics
+ * provider is gated under is measurement too, and is refused the same way.
+ */
+export const NEVER_NECESSARY = ['analytics', 'marketing'];
 
 /** A category name is written into an HTML attribute and a cookie key. */
 const isCategory = (name) => typeof name === 'string' && /^[a-z][a-z0-9-]{0,31}$/.test(name);
@@ -67,6 +82,10 @@ const DEFAULT_TEXT = {
   dnsLabel: 'Do Not Sell or Share My Personal Information',
   dnsConfirmation: 'You have opted out of the sale/sharing of your personal information.',
   alwaysActive: 'Always Active',
+  // Shown in place of a video, map or other embed held back by the register.
+  // `{provider}` is the embed's host and `{category}` the category's label.
+  embedNotice: 'This content is provided by {provider}, which may set cookies. To view it, allow {category} cookies.',
+  embedAllow: 'Allow {category} cookies',
 };
 
 const DEFAULT_CATEGORY_TEXT = {
@@ -100,11 +119,18 @@ const DEFAULT_CATEGORY_TEXT = {
 
 /**
  * The cookie register a dealer starts with: both a declaration a visitor can
- * read and, where a cookie names the script that sets it, a blocking rule.
+ * read and, where a cookie names the script or frame that sets it, a blocking
+ * rule. A starter list only — every entry is the dealer's to move to another
+ * category, edit or delete, and a dealer who saves their own register no
+ * longer reads this one.
  *
- * `bz_vid` and `bz_sid` are the platform's own analytics identifiers. The
- * storefront re-issues them HttpOnly, so they are declared but never cleared
- * from the browser — the analytics runtime drops them itself on withdrawal.
+ * A name ending in `*` is a prefix (`_ga_*` is every GA4 property cookie): the
+ * declaration shows it as written and auto-clearing removes every match.
+ *
+ * `bz_vid` / `bz_sid` are written in the browser by the platform's analytics
+ * runtime on the brand site, so they can be cleared. `bn_*` are the
+ * storefront's own identifiers, set by its server HttpOnly on `/store` pages:
+ * declared, but only the storefront can clear them.
  */
 export const DEFAULT_COOKIES = [
   {
@@ -126,7 +152,7 @@ export const DEFAULT_COOKIES = [
     description: 'Identifies a returning visitor so this site can count unique visits.',
     category: 'analytics',
     pattern: '',
-    httpOnly: true,
+    httpOnly: false,
     enabled: true,
   },
   {
@@ -137,13 +163,46 @@ export const DEFAULT_COOKIES = [
     description: 'Groups the pages a visitor views in one visit.',
     category: 'analytics',
     pattern: '',
+    httpOnly: false,
+    enabled: true,
+  },
+  {
+    id: 'ck_bn_visitor',
+    name: 'bn_visitor',
+    domain: '',
+    duration: '1 year',
+    description: 'Identifies a returning visitor on the inventory pages so this site can count unique visits.',
+    category: 'analytics',
+    pattern: '',
+    httpOnly: true,
+    enabled: true,
+  },
+  {
+    id: 'ck_bn_session',
+    name: 'bn_session',
+    domain: '',
+    duration: '30 minutes',
+    description: 'Groups the inventory pages a visitor views in one visit.',
+    category: 'analytics',
+    pattern: '',
+    httpOnly: true,
+    enabled: true,
+  },
+  {
+    id: 'ck_bn_attribution',
+    name: 'bn_attribution',
+    domain: '',
+    duration: '30 days',
+    description: 'Remembers which shared link or campaign brought the visitor here.',
+    category: 'marketing',
+    pattern: '',
     httpOnly: true,
     enabled: true,
   },
   {
     id: 'ck_ga',
     name: '_ga',
-    domain: '.google-analytics.com',
+    domain: '',
     duration: '2 years',
     description: 'Google Analytics cookie used to distinguish unique users.',
     category: 'analytics',
@@ -152,9 +211,20 @@ export const DEFAULT_COOKIES = [
     enabled: true,
   },
   {
+    id: 'ck_ga_property',
+    name: '_ga_*',
+    domain: '',
+    duration: '2 years',
+    description: 'Google Analytics 4 cookie that keeps the session state of one property.',
+    category: 'analytics',
+    pattern: '',
+    httpOnly: false,
+    enabled: true,
+  },
+  {
     id: 'ck_gid',
     name: '_gid',
-    domain: '.google-analytics.com',
+    domain: '',
     duration: '1 day',
     description: 'Google Analytics cookie used to distinguish users.',
     category: 'analytics',
@@ -164,12 +234,23 @@ export const DEFAULT_COOKIES = [
   },
   {
     id: 'ck_hjsessionuser',
-    name: '_hjSessionUser',
-    domain: '.hotjar.com',
+    name: '_hjSessionUser_*',
+    domain: '',
     duration: '1 year',
     description: 'Hotjar cookie set when a user first lands on a page.',
     category: 'analytics',
     pattern: 'hotjar.com',
+    httpOnly: false,
+    enabled: true,
+  },
+  {
+    id: 'ck_hjsession',
+    name: '_hjSession_*',
+    domain: '',
+    duration: '30 minutes',
+    description: 'Hotjar cookie that holds the current session data.',
+    category: 'analytics',
+    pattern: '',
     httpOnly: false,
     enabled: true,
   },
@@ -185,31 +266,64 @@ export const DEFAULT_COOKIES = [
     enabled: true,
   },
   {
+    id: 'ck_fbc',
+    name: '_fbc',
+    domain: '',
+    duration: '3 months',
+    description: 'Meta (Facebook) cookie that stores the last ad click.',
+    category: 'marketing',
+    pattern: '',
+    httpOnly: false,
+    enabled: true,
+  },
+  {
     id: 'ck_gcl_au',
     name: '_gcl_au',
     domain: '',
     duration: '3 months',
     description: 'Google Ads / DoubleClick conversion cookie.',
     category: 'marketing',
-    pattern: 'googleadservices.com|googlesyndication.com|doubleclick.net|google.com/ads',
+    // The Ads tag loads from the same host as Analytics; its own path is the
+    // longer pattern, so it is held as marketing rather than analytics.
+    pattern:
+      'googleadservices.com|googlesyndication.com|doubleclick.net|google.com/ads|googletagmanager.com/gtag/js?id=AW-|googletagmanager.com/gtag/js?id=DC-',
     httpOnly: false,
     enabled: true,
   },
-];
-
-/**
- * Third-party embeds the platform itself renders (the `video` block) or that a
- * dealer pastes everywhere, held back under consent whether or not the dealer's
- * cookie register names them. A video player's cookies are set by the
- * provider's own domain, inside the iframe, so no script on this page can clear
- * them — the only way to keep them out is not to load the frame at all.
- *
- * Register rules win: a dealer who lists one of these needles under another
- * category (or as necessary) keeps that decision.
- */
-const BUILTIN_EMBEDS = [
-  { needles: ['youtube.com', 'youtube-nocookie.com', 'youtu.be'], category: 'marketing' },
-  { needles: ['player.vimeo.com'], category: 'marketing' },
+  {
+    id: 'ck_youtube',
+    name: 'YSC',
+    domain: '.youtube.com',
+    duration: 'Session',
+    description:
+      'YouTube video player. Embedded videos (including the privacy-enhanced youtube-nocookie.com player) load only once this category is allowed.',
+    category: 'functional',
+    pattern: 'youtube.com|youtube-nocookie.com|youtu.be|ytimg.com',
+    httpOnly: false,
+    enabled: true,
+  },
+  {
+    id: 'ck_vimeo',
+    name: 'vuid',
+    domain: '.vimeo.com',
+    duration: '2 years',
+    description: 'Vimeo video player. Embedded Vimeo videos load only once this category is allowed.',
+    category: 'functional',
+    pattern: 'player.vimeo.com|vimeo.com/video',
+    httpOnly: false,
+    enabled: true,
+  },
+  {
+    id: 'ck_google_maps',
+    name: 'NID',
+    domain: '.google.com',
+    duration: '6 months',
+    description: 'Google Maps. Embedded maps load only once this category is allowed.',
+    category: 'functional',
+    pattern: 'google.com/maps|maps.google.|maps.googleapis.com',
+    httpOnly: false,
+    enabled: true,
+  },
 ];
 
 const str = (value, fallback) => (typeof value === 'string' && value.trim() ? value : fallback);
@@ -264,39 +378,64 @@ function cookieOf(raw, i) {
 }
 
 /**
- * The blocking rules a register implies: one entry per enabled, non-essential
- * cookie that names the script setting it. A necessary category — Essential,
- * and any the dealer marked always active — is never blocked.
+ * The rules a register implies, one per enabled cookie that names the scripts
+ * or frames setting it.
+ *
+ * `providers` are the blocking rules: non-necessary categories, held back until
+ * allowed. `exempt` are the same patterns declared under a necessary category —
+ * Essential, or one the dealer marked always active — which are never blocked.
+ *
+ * A URL takes the rule with the **longest** pattern it contains, so a specific
+ * entry beats a general one whatever order the register is in
+ * (`googletagmanager.com/gtag/js?id=AW-` beats `googletagmanager.com`). On a
+ * tie an exempt rule wins: a dealer who declared a URL necessary keeps it
+ * unblocked.
  */
-function providersOf(cookies, necessary) {
-  const out = [];
+function rulesOf(cookies, necessary) {
+  const providers = [];
+  const exempt = [];
   const seen = new Set();
   for (const cookie of cookies) {
-    if (!cookie.enabled || necessary.has(cookie.category)) continue;
+    if (!cookie.enabled) continue;
     const needles = needlesOf(cookie.pattern);
     const key = `${cookie.category}::${needles.join('|')}`;
     if (!needles.length || seen.has(key)) continue;
     seen.add(key);
-    out.push({ needles, category: cookie.category });
+    (necessary.has(cookie.category) ? exempt : providers).push({ needles, category: cookie.category });
   }
-  // Built-in embed rules go last so a register rule matches first. A needle the
-  // dealer declared under a necessary category is theirs to keep unblocked.
-  const exempt = new Set();
-  for (const cookie of cookies) {
-    if (cookie.enabled && necessary.has(cookie.category)) for (const n of needlesOf(cookie.pattern)) exempt.add(n);
+  return { providers, exempt };
+}
+
+/**
+ * The category a URL is held under, or '' when nothing blocks it. The gate
+ * carries an ES5 copy of this rule; the two are tested against each other.
+ */
+export function classifyUrl(url, rules) {
+  const href = String(url || '');
+  if (!href) return '';
+  let best = '';
+  let length = 0;
+  for (const rule of rules.providers || []) {
+    for (const needle of rule.needles) {
+      if (needle.length > length && href.includes(needle)) {
+        best = rule.category;
+        length = needle.length;
+      }
+    }
   }
-  for (const embed of BUILTIN_EMBEDS) {
-    if (necessary.has(embed.category)) continue;
-    const needles = embed.needles.filter((n) => !exempt.has(n));
-    if (needles.length) out.push({ needles, category: embed.category });
+  for (const rule of rules.exempt || []) {
+    for (const needle of rule.needles) {
+      if (needle.length >= length && href.includes(needle)) return '';
+    }
   }
-  return out;
+  return best;
 }
 
 /**
  * The cookies deleted from the browser while their category is not allowed —
  * the backstop for anything that set a cookie without going through a blocked
- * script. HttpOnly cookies are skipped: the browser cannot touch them.
+ * script. HttpOnly cookies are skipped: the browser cannot touch them. A name
+ * ending in `*` clears every cookie starting with the rest.
  */
 function clearMapOf(cookies, necessary) {
   return cookies
@@ -344,11 +483,6 @@ export function consentConfig(config) {
     if (cookie.category !== 'essential' && !categories.includes(cookie.category)) categories.push(cookie.category);
   }
 
-  // The built-in embed rules gate under a category too, so it must be offered.
-  for (const embed of BUILTIN_EMBEDS) {
-    if (!categories.includes(embed.category)) categories.push(embed.category);
-  }
-
   const text = {};
   for (const [key, fallback] of Object.entries(DEFAULT_TEXT)) text[key] = str(raw.text?.[key], fallback);
 
@@ -364,9 +498,11 @@ export function consentConfig(config) {
 
   const logging = bool(raw.logging, true);
   // Categories the dealer marked always active, like the plugin's "Necessary"
-  // flag: locked on for the visitor, never blocked, never cleared.
+  // flag: locked on for the visitor, never blocked, never cleared. Never one
+  // that measures or advertises (`NEVER_NECESSARY`, and every provider's).
+  const neverNecessary = new Set([...NEVER_NECESSARY, ...providers.map(consentCategoryOf)]);
   const necessaryCategories = Array.isArray(raw.necessaryCategories)
-    ? raw.necessaryCategories.filter((c, i, list) => categories.includes(c) && list.indexOf(c) === i)
+    ? raw.necessaryCategories.filter((c, i, list) => categories.includes(c) && list.indexOf(c) === i && !neverNecessary.has(c))
     : [];
   const necessary = new Set(['essential', ...necessaryCategories]);
 
@@ -394,7 +530,13 @@ export function consentConfig(config) {
     showPreferences: bool(raw.showPreferences, true),
     reloadOnChoice: bool(raw.reloadOnChoice, false),
     revisitPosition: oneOf(raw.revisitPosition, ['bottom-left', 'bottom-right'], 'bottom-left'),
-    defaultOn: Array.isArray(raw.defaultOn) ? raw.defaultOn.filter((c) => categories.includes(c) && !necessary.has(c)) : [],
+    // A pre-ticked box is not consent (CJEU Planet49; EDPB): under opt-in every
+    // optional category starts off, whatever the dealer pre-selected. Under
+    // opt-out the switches show what is already running.
+    defaultOn:
+      mode === 'opt-in' || !Array.isArray(raw.defaultOn)
+        ? []
+        : raw.defaultOn.filter((c) => categories.includes(c) && !necessary.has(c)),
     necessaryCategories,
     gcm: {
       enabled: bool(raw.gcmEnabled, false),
@@ -406,8 +548,11 @@ export function consentConfig(config) {
     autoclear: bool(raw.autoclear, true),
     logging,
     logUrl: logging ? `/${prefixOf(config)}/api/consent-log` : null,
+    // The storefront's own cookies (bn_*) are HttpOnly, so the banner cannot
+    // clear them; after every choice it asks the storefront to, here.
+    syncUrl: `/${prefixOf(config)}/api/consent-sync`,
     cookies,
-    providers: providersOf(cookies, necessary),
+    ...rulesOf(cookies, necessary),
     clearMap: clearMapOf(cookies, necessary),
   };
 }
@@ -420,7 +565,10 @@ export function consentConfig(config) {
  * - `allowed(category)` — may this category run now. `essential`, and any
  *   category the dealer marked necessary, always may. A stored choice decides
  *   the rest; with none, Global Privacy Control (honoured unless the dealer
- *   turned it off) denies them, and otherwise the mode does.
+ *   turned it off) denies them, and otherwise the mode does. A choice stored
+ *   before the browser sent GPC is set aside while it does (California
+ *   §7025: the signal wins over earlier settings); one the visitor makes with
+ *   GPC on is marked `g` and stands.
  * - `activate()` — turn every blocked `<script type="text/plain"
  *   data-bz-consent>` and `<iframe data-bz-consent data-bz-src>` whose
  *   category is now allowed into the real thing, in document order, each at
@@ -441,35 +589,37 @@ export function consentConfig(config) {
 const GATE = `(function(){
 var api=window.bzConsent;var C=api&&api.config;if(!C)return;
 var KEY='bz_consent';var gpc=!!(C.gpc&&C.gpc.enabled)&&navigator.globalPrivacyControl===true;
-var P=C.providers||[];var N=C.necessaryCategories||[];
+var P=C.providers||[];var E=C.exempt||[];var N=C.necessaryCategories||[];
 function category(c){return typeof c==='string'&&/^[a-z][a-z0-9-]{0,31}$/.test(c)?c:'analytics';}
-function read(){try{var m=document.cookie.match(/(?:^|; )bz_consent=([^;]*)/);if(!m)return null;var v=JSON.parse(decodeURIComponent(m[1]));return v&&v.v===C.version&&v.c&&typeof v.c==='object'?v:null;}catch(e){return null;}}
+function read(){try{var m=document.cookie.match(/(?:^|; )bz_consent=([^;]*)/);if(!m)return null;var v=JSON.parse(decodeURIComponent(m[1]));return v&&v.v===C.version&&v.c&&typeof v.c==='object'&&!(gpc&&!v.g)?v:null;}catch(e){return null;}}
 var choice=read();var ran={};
 function necessary(c){return c==='essential'||N.indexOf(c)>-1;}
 function allowed(c){c=category(c);if(necessary(c))return true;if(choice)return choice.c[c]===true;if(gpc)return false;return C.mode==='opt-out';}
-function match(url){if(!url)return '';url=String(url);for(var i=0;i<P.length;i++){for(var j=0;j<P[i].needles.length;j++){if(url.indexOf(P[i].needles[j])>-1)return P[i].category;}}return '';}
+function match(url){if(!url)return '';url=String(url);var best='',len=0,i,j,n;for(i=0;i<P.length;i++){for(j=0;j<P[i].needles.length;j++){n=P[i].needles[j];if(n.length>len&&url.indexOf(n)>-1){best=P[i].category;len=n.length;}}}for(i=0;i<E.length;i++){for(j=0;j<E[i].needles.length;j++){n=E[i].needles[j];if(n.length>=len&&url.indexOf(n)>-1)return '';}}return best;}
 function blocking(url){var c=match(url);if(!c)return '';if(allowed(c)){ran[c]=true;return '';}return c;}
 function tagOf(el){return el.getAttribute('data-bz-consent')||el.getAttribute('data-bznrd-category');}
 function srcOf(el){return el.getAttribute('data-bz-src')||el.getAttribute('data-bznrd-src');}
 function hold(el,c,src){el.setAttribute('data-bz-consent',c);el.setAttribute('data-bz-src',src);}
-function activate(){var list=document.querySelectorAll('script[type="text/plain"][data-bz-consent],iframe[data-bz-consent][data-bz-src],script[type="text/plain"][data-bznrd-category],iframe[data-bznrd-category][data-bznrd-src]');for(var i=0;i<list.length;i++){var el=list[i];if(el.getAttribute('data-bz-ran'))continue;var c=tagOf(el);if(!allowed(c))continue;el.setAttribute('data-bz-ran','1');ran[category(c)]=true;var src=srcOf(el);if(String(el.tagName).toLowerCase()==='iframe'){if(src)el.setAttribute('src',src);continue;}var s=document.createElement('script');for(var a=0;a<el.attributes.length;a++){var n=el.attributes[a].name;if(n!=='type'&&n.indexOf('data-bz-')!==0&&n.indexOf('data-bznrd-')!==0)s.setAttribute(n,el.attributes[a].value);}if(src){s.src=src;s.async=true;}else{s.text=el.text;}el.parentNode.insertBefore(s,el.nextSibling);}}
+var SD=window.HTMLScriptElement?Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,'src'):null;
+function activate(){var list=document.querySelectorAll('script[type="text/plain"][data-bz-consent],script[data-bz-held][data-bz-src],iframe[data-bz-consent][data-bz-src],img[data-bz-consent][data-bz-src],script[type="text/plain"][data-bznrd-category],iframe[data-bznrd-category][data-bznrd-src]');for(var i=0;i<list.length;i++){var el=list[i];if(el.getAttribute('data-bz-ran'))continue;var c=tagOf(el);if(!allowed(c))continue;el.setAttribute('data-bz-ran','1');ran[category(c)]=true;var src=srcOf(el);var tn=String(el.tagName).toLowerCase();if(tn==='iframe'||tn==='img'){if(src)el.setAttribute('src',src);continue;}if(el.getAttribute('data-bz-held')){if(src){if(SD&&SD.set)SD.set.call(el,src);else el.setAttribute('src',src);}continue;}var s=document.createElement('script');for(var a=0;a<el.attributes.length;a++){var n=el.attributes[a].name;if(n!=='type'&&n.indexOf('data-bz-')!==0&&n.indexOf('data-bznrd-')!==0)s.setAttribute(n,el.attributes[a].value);}if(src){s.src=src;s.async=true;}else{s.text=el.text;}el.parentNode.insertBefore(s,el.nextSibling);}}
 function gcmState(){var g=function(c){return allowed(c)?'granted':'denied';};return{ad_storage:g('marketing'),ad_user_data:g('marketing'),ad_personalization:g('marketing'),analytics_storage:g('analytics'),functionality_storage:g('functional'),personalization_storage:g('functional'),security_storage:'granted'};}
 function gtag(){window.dataLayer=window.dataLayer||[];if(typeof window.gtag==='function')window.gtag.apply(window,arguments);else window.dataLayer.push(arguments);}
 function erase(name,domain){var exp='=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=';var host=location.hostname||'';var ds=['',host];var parts=host.split('.');while(parts.length>1){ds.push('.'+parts.join('.'));parts.shift();}if(domain&&ds.indexOf(domain)<0)ds.push(domain);var ps=['/',location.pathname||'/'];for(var d=0;d<ds.length;d++){for(var p=0;p<ps.length;p++){document.cookie=name+exp+ps[p]+(ds[d]?'; domain='+ds[d]:'');}}}
-function clear(){if(!C.autoclear)return;var map=C.clearMap||[];for(var i=0;i<map.length;i++){if(!allowed(map[i].category))erase(map[i].name,map[i].domain);}}
+function names(prefix){var out=[];var all=document.cookie?document.cookie.split('; '):[];for(var i=0;i<all.length;i++){var k=all[i].split('=')[0];if(k.indexOf(prefix)===0)out.push(k);}return out;}
+function clear(){if(!C.autoclear)return;var map=C.clearMap||[];for(var i=0;i<map.length;i++){if(allowed(map[i].category))continue;var nm=map[i].name;if(nm.charAt(nm.length-1)==='*'){var ks=names(nm.slice(0,-1));for(var k=0;k<ks.length;k++)erase(ks[k],map[i].domain);}else erase(nm,map[i].domain);}}
 function uid(){return 'bzc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}var pending=null;function id(){return (choice&&choice.id)||pending||(pending=uid());}
 function normalise(next){var c={};for(var i=0;i<C.categories.length;i++){var k=C.categories[i];c[k]=necessary(k)||!!(next&&next[k]===true);}return c;}
 function wouldWithdraw(next){var c=normalise(next);var prev=choice?choice.c:{};for(var k in c){if(c[k]!==true&&(prev[k]===true||ran[k]))return true;}return false;}
-function set(next,action){var c=normalise(next);var withdrawn=wouldWithdraw(next);choice={v:C.version,c:c,t:Date.now(),id:id(),a:typeof action==='string'?action:'custom'};var exp=new Date(Date.now()+C.expiryDays*864e5).toUTCString();document.cookie=KEY+'='+encodeURIComponent(JSON.stringify(choice))+'; path=/; expires='+exp+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(C.gcm&&C.gcm.enabled)gtag('consent','update',gcmState());clear();try{document.dispatchEvent(new CustomEvent('bz:consent',{detail:{choices:c,withdrawn:withdrawn,action:choice.a,id:choice.id}}));}catch(e){}if(withdrawn){location.reload();return;}activate();}
+function set(next,action){var c=normalise(next);var withdrawn=wouldWithdraw(next);choice={v:C.version,c:c,t:Date.now(),id:id(),a:typeof action==='string'?action:'custom'};if(gpc)choice.g=1;var exp=new Date(Date.now()+C.expiryDays*864e5).toUTCString();document.cookie=KEY+'='+encodeURIComponent(JSON.stringify(choice))+'; path=/; expires='+exp+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(C.gcm&&C.gcm.enabled)gtag('consent','update',gcmState());clear();try{document.dispatchEvent(new CustomEvent('bz:consent',{detail:{choices:c,withdrawn:withdrawn,action:choice.a,id:choice.id}}));}catch(e){}if(withdrawn){location.reload();return;}activate();}
 if(P.length){var nativeCreate=document.createElement;
-document.createElement=function(tag){var el=nativeCreate.apply(document,arguments);if((''+tag).toLowerCase()!=='script')return el;var nativeSet=el.setAttribute;var proto=window.HTMLScriptElement&&HTMLScriptElement.prototype;var desc=proto?Object.getOwnPropertyDescriptor(proto,'src'):null;
-try{Object.defineProperty(el,'src',{configurable:true,enumerable:true,get:function(){return desc&&desc.get?desc.get.call(el):el.getAttribute('src');},set:function(v){var c='';try{c=blocking(v);}catch(e){}if(c){el.type='text/plain';hold(el,c,String(v));return;}if(desc&&desc.set)desc.set.call(el,v);else nativeSet.call(el,'src',v);}});}catch(e){}
-el.setAttribute=function(n,v){if((''+n).toLowerCase()==='src'){var c='';try{c=blocking(v);}catch(e){}if(c){nativeSet.call(el,'type','text/plain');nativeSet.call(el,'data-bz-consent',c);nativeSet.call(el,'data-bz-src',String(v));return;}}return nativeSet.call(el,n,v);};return el;};
-try{var ip=window.HTMLIFrameElement&&HTMLIFrameElement.prototype;var isrc=ip?Object.getOwnPropertyDescriptor(ip,'src'):null;if(isrc&&isrc.set){Object.defineProperty(ip,'src',{configurable:true,enumerable:isrc.enumerable,get:isrc.get,set:function(v){var c='';try{c=blocking(v);}catch(e){}if(c){hold(this,c,String(v));isrc.set.call(this,'about:blank');return;}isrc.set.call(this,v);}});}var nativeAttr=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(this.tagName==='IFRAME'&&(''+n).toLowerCase()==='src'){var c='';try{c=blocking(v);}catch(e){}if(c){hold(this,c,String(v));return nativeAttr.call(this,'src','about:blank');}}return nativeAttr.apply(this,arguments);};}catch(e){}
-try{function sanitize(h,el){if(typeof h!=='string'||!/<iframe/i.test(h))return h;var t=el&&el.localName;if(t==='script'||t==='style'||t==='textarea'||t==='title'||t==='noscript')return h;try{var dd=document.implementation.createHTMLDocument('');var host=dd.createElement(t&&/^[a-z][a-z0-9-]*$/.test(t)?t:'div');ih.set.call(host,h);var fs=host.querySelectorAll('iframe[src]');var ch=false;for(var i=0;i<fs.length;i++){var u=fs[i].getAttribute('src')||'';var c=u.indexOf('about:blank')===0?'':blocking(u);if(c){hold(fs[i],c,u);fs[i].setAttribute('src','about:blank');ch=true;}}return ch?host.innerHTML:h;}catch(e){return h;}}
+document.createElement=function(tag){var el=nativeCreate.apply(document,arguments);if((''+tag).toLowerCase()!=='script')return el;var nativeSet=el.setAttribute;function held(v){var c='';try{c=blocking(v);}catch(x){}if(!c)return false;nativeSet.call(el,'data-bz-consent',c);nativeSet.call(el,'data-bz-src',String(v));nativeSet.call(el,'data-bz-held','1');return true;}
+try{Object.defineProperty(el,'src',{configurable:true,enumerable:true,get:function(){return SD&&SD.get?SD.get.call(el):el.getAttribute('src');},set:function(v){if(held(v))return;if(SD&&SD.set)SD.set.call(el,v);else nativeSet.call(el,'src',v);}});}catch(e){}
+el.setAttribute=function(n,v){if((''+n).toLowerCase()==='src'&&held(v))return;return nativeSet.call(el,n,v);};return el;};
+try{var ip=window.HTMLIFrameElement&&HTMLIFrameElement.prototype;var isrc=ip?Object.getOwnPropertyDescriptor(ip,'src'):null;if(isrc&&isrc.set){Object.defineProperty(ip,'src',{configurable:true,enumerable:isrc.enumerable,get:isrc.get,set:function(v){var c='';try{c=blocking(v);}catch(e){}if(c){hold(this,c,String(v));isrc.set.call(this,'about:blank');return;}isrc.set.call(this,v);}});}var mp=window.HTMLImageElement&&HTMLImageElement.prototype;var msrc=mp?Object.getOwnPropertyDescriptor(mp,'src'):null;if(msrc&&msrc.set){Object.defineProperty(mp,'src',{configurable:true,enumerable:msrc.enumerable,get:msrc.get,set:function(v){var c='';try{c=blocking(v);}catch(e){}if(c){hold(this,c,String(v));return;}msrc.set.call(this,v);}});}var nativeAttr=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this.tagName==='IFRAME'||this.tagName==='IMG')&&(''+n).toLowerCase()==='src'){var c='';try{c=blocking(v);}catch(e){}if(c){hold(this,c,String(v));return this.tagName==='IFRAME'?nativeAttr.call(this,'src','about:blank'):undefined;}}return nativeAttr.apply(this,arguments);};}catch(e){}
+try{function sanitize(h,el){if(typeof h!=='string'||!/<(iframe|img)\b/i.test(h))return h;var t=el&&el.localName;if(t==='script'||t==='style'||t==='textarea'||t==='title'||t==='noscript')return h;try{var dd=document.implementation.createHTMLDocument('');var host=dd.createElement(t&&/^[a-z][a-z0-9-]*$/.test(t)?t:'div');ih.set.call(host,h);var fs=host.querySelectorAll('iframe[src],img[src]');var ch=false;for(var i=0;i<fs.length;i++){var u=fs[i].getAttribute('src')||'';var c=u.indexOf('about:blank')===0?'':blocking(u);if(c){hold(fs[i],c,u);if(fs[i].localName==='img')fs[i].removeAttribute('src');else fs[i].setAttribute('src','about:blank');ch=true;}}return ch?host.innerHTML:h;}catch(e){return h;}}
 var ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');if(ih&&ih.set)Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,enumerable:ih.enumerable,get:ih.get,set:function(v){ih.set.call(this,sanitize(v,this));}});
 var iah=Element.prototype.insertAdjacentHTML;Element.prototype.insertAdjacentHTML=function(p,h){var edge=(''+p).toLowerCase();return iah.call(this,p,sanitize(h,edge==='beforebegin'||edge==='afterend'?this.parentElement:this));};}catch(e){}
-try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var added=ms[i].addedNodes;for(var j=0;j<added.length;j++){var n=added[j];if(!n||n.nodeType!==1||n.hasAttribute('data-bz-consent')||n.hasAttribute('data-bznrd-category'))continue;var t=n.tagName.toLowerCase();var src=n.getAttribute('src')||'';if(t==='script'){if((n.getAttribute('type')||'').toLowerCase()==='text/plain')continue;var c=blocking(src);if(c&&n.parentNode){var r=nativeCreate.call(document,'script');r.type='text/plain';hold(r,c,src);n.parentNode.replaceChild(r,n);}}else if(t==='iframe'&&src.indexOf('about:blank')!==0){var ic=blocking(src);if(ic){hold(n,ic,src);n.setAttribute('src','about:blank');}}}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var added=ms[i].addedNodes;for(var j=0;j<added.length;j++){var n=added[j];if(!n||n.nodeType!==1||n.hasAttribute('data-bz-consent')||n.hasAttribute('data-bznrd-category'))continue;var t=n.tagName.toLowerCase();var src=n.getAttribute('src')||'';if(t==='script'){if((n.getAttribute('type')||'').toLowerCase()==='text/plain')continue;var c=blocking(src);if(c&&n.parentNode){var r=nativeCreate.call(document,'script');for(var a=0;a<n.attributes.length;a++){var an=n.attributes[a].name;if(an!=='src'&&an!=='type')r.setAttribute(an,n.attributes[a].value);}r.type='text/plain';hold(r,c,src);n.parentNode.replaceChild(r,n);}}else if(t==='iframe'&&src.indexOf('about:blank')!==0){var ic=blocking(src);if(ic){hold(n,ic,src);n.setAttribute('src','about:blank');}}else if(t==='img'&&src){var mc=blocking(src);if(mc){hold(n,mc,src);n.removeAttribute('src');}}}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
 }
 if(C.gcm&&C.gcm.enabled){if(C.gcm.urlPassthrough)gtag('set','url_passthrough',true);if(C.gcm.adsDataRedaction)gtag('set','ads_data_redaction',true);var d=gcmState();d.wait_for_update=500;gtag('consent','default',d);}
 try{clear();}catch(e){}
@@ -522,9 +672,10 @@ export const ACTIVATE = '\n<script>window.bzConsent&&bzConsent.activate&&bzConse
 const SRC_ATTR = /(\s)src\s*=\s*("([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
 
 /**
- * Hold back every `<script src>` and `<iframe src>` in a piece of markup whose
- * URL matches a script pattern in the register — the build-time half of the
- * blocker, for dealer custom code and embeds that are in the page as written.
+ * Hold back every `<script src>`, `<iframe src>` and `<img src>` in a piece of
+ * markup whose URL matches a pattern in the register — the build-time half of
+ * the blocker, for dealer custom code, embeds and tracking pixels that are in
+ * the page as written. A held image has no `src` at all until it is allowed.
  *
  * The output is the same for every visitor, so it is safe to cache; the gate
  * restores each tag in the visitor's browser once its category is allowed.
@@ -535,11 +686,8 @@ export function gateMarkup(html, config) {
   if (!html || typeof html !== 'string') return html;
   const consent = consentConfig(config);
   if (!consent || !consent.providers.length) return html;
-  const categoryFor = (url) => {
-    for (const p of consent.providers) if (p.needles.some((n) => url.includes(n))) return p.category;
-    return '';
-  };
-  return html.replace(/<(script|iframe)\b([^>]*)>/gi, (tag, name, attrs) => {
+  const categoryFor = (url) => classifyUrl(url, consent);
+  return html.replace(/<(script|iframe|img)\b([^>]*)>/gi, (tag, name, attrs) => {
     if (/\sdata-(?:bz-consent|bznrd-category)\s*=/i.test(attrs)) return tag;
     const m = attrs.match(SRC_ATTR);
     if (!m) return tag;
@@ -547,6 +695,10 @@ export function gateMarkup(html, config) {
     if (!category) return tag;
     const value = m[5] !== undefined ? `"${m[5]}"` : m[2];
     // Function replacers, so a `$` in a dealer's URL is never read as a pattern.
+    if (name.toLowerCase() === 'img') {
+      const rest = attrs.replace(SRC_ATTR, (_, space) => `${space}data-bz-consent="${category}" data-bz-src=${value}`);
+      return `<${name}${rest}>`;
+    }
     if (name.toLowerCase() === 'iframe') {
       const rest = attrs.replace(SRC_ATTR, (_, space) => `${space}src="about:blank" data-bz-consent="${category}" data-bz-src=${value}`);
       return `<${name}${rest}>`;

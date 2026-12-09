@@ -98,6 +98,28 @@
     return prefix ? '/' + prefix + '/api/consent-log' : C.logUrl;
   }
 
+  function syncUrl() {
+    var node = document.querySelector('[data-bz-prefix]');
+    var prefix = node && node.getAttribute('data-bz-prefix');
+    return prefix ? '/' + prefix + '/api/consent-sync' : C.syncUrl;
+  }
+
+  /* The storefront's own cookies are HttpOnly, out of the gate's reach. After
+   * every choice — logged or not — the storefront is asked to expire those the
+   * visitor no longer allows; it reads the choice from the cookie just set.
+   * Runs from the `bz:consent` event, after `set` and before any reload. */
+  function sync() {
+    var url = syncUrl();
+    if (!url) return;
+    try {
+      if (window.fetch) {
+        fetch(url, { method: 'POST', credentials: 'same-origin', keepalive: true });
+      } else if (navigator.sendBeacon) {
+        navigator.sendBeacon(url);
+      }
+    } catch (e) {}
+  }
+
   function log(record) {
     if (!C.logging || !record) return;
     var url = logUrl();
@@ -107,6 +129,10 @@
       action: record.a,
       categories: granted(record.c),
       url: location.href,
+      /* Which settings the visitor answered — "Ask every visitor again" raises
+       * it — and whether their browser sent Global Privacy Control. */
+      version: C.version,
+      gpc: !!api.gpc,
     });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([payload], { type: 'application/json' }))) return;
@@ -207,6 +233,19 @@
     return a;
   }
 
+  /* The US opt-out notice carries the "Do Not Sell or Share" link itself, as
+   * the common consent tools' US banner does; the dealer's footer link (the
+   * `#do-not-sell` hook) is still expected. Shown under opt-out only, and only
+   * while the dealer has the opt-out on. A click is handled by the page-wide
+   * hook in `bindPage`, like any other do-not-sell link. */
+  function dnsLink() {
+    if (C.mode !== 'opt-out' || !C.dns.enabled) return null;
+    var a = el('a', 'bz-consent__policy', T.dnsLabel);
+    a.href = '#do-not-sell';
+    a.setAttribute('data-bz-do-not-sell', '');
+    return a;
+  }
+
   function buildRoot() {
     root = el('div', 'bz-consent-root bz-theme-' + C.theme);
     root.id = 'bz-consent-root';
@@ -231,6 +270,11 @@
     paragraphs(message, T.body);
     var link = policyLink();
     if (link) message.appendChild(link);
+    var dns = dnsLink();
+    if (dns) {
+      if (link) message.appendChild(document.createTextNode(' '));
+      message.appendChild(dns);
+    }
     body.appendChild(message);
 
     var actions = el('div', 'bz-consent__actions');
@@ -408,8 +452,11 @@
 
   /* -------------------------------------------------------------- revisit */
 
+  /* Withdrawing has to stay as easy as consenting: with the floating button
+   * off, a "Cookie settings" link must be on the page, or the button is drawn
+   * anyway. */
   function buildRevisit() {
-    if (!C.revisitButton) return;
+    if (!C.revisitButton && document.querySelector(OPEN_HOOK)) return;
     revisit = el('button', 'bz-consent-revisit bz-pos-' + C.revisitPosition);
     revisit.type = 'button';
     revisit.hidden = true;
@@ -533,6 +580,98 @@
     }
   }
 
+  /* ------------------------------------------------------ blocked embeds */
+
+  /* A video, map or other frame the cookie register holds back is replaced by
+   * a notice naming its provider, with a button that allows its category — what
+   * the common consent tools do — and a link to the preferences. Allowing is a
+   * choice like any other: stored, logged, and changeable later. */
+  function fill(template, values) {
+    return String(template || '').replace(/\{(provider|category)\}/g, function (_, key) {
+      return values[key] || '';
+    });
+  }
+
+  function hostOf(url) {
+    var m = /^https?:\/\/([^\/?#:]+)/i.exec(url || '');
+    return m ? m[1].replace(/^www\./i, '') : '';
+  }
+
+  function isPlaceholder(node) {
+    return !!(node && node.className && String(node.className).indexOf('bz-embed-blocked') > -1);
+  }
+
+  function allowCategory(category) {
+    var current = api.choice();
+    var next = {};
+    for (var i = 0; i < C.categories.length; i++) {
+      var k = C.categories[i];
+      next[k] = current ? current[k] === true : api.allowed(k);
+    }
+    next[category] = true;
+    decide(next, 'custom');
+  }
+
+  function placeholderFor(frame, category) {
+    var info = C.categoryText[category] || { label: category };
+    var values = { provider: hostOf(frame.getAttribute('data-bz-src')) || 'a third party', category: info.label };
+    var box = el('div', 'bz-embed-blocked');
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', fill(T.embedAllow, values));
+    box.setAttribute('style', styleVars());
+
+    /* Sized like the frame it stands in for: over it when the frame is laid
+     * out absolutely (the video block), otherwise in its place. */
+    var position = window.getComputedStyle ? window.getComputedStyle(frame).position : '';
+    if (position === 'absolute' || position === 'fixed') {
+      box.className += ' bz-embed-blocked--fill';
+    } else {
+      var w = parseInt(frame.getAttribute('width'), 10);
+      var h = parseInt(frame.getAttribute('height'), 10);
+      if (!(w > 0 && h > 0)) {
+        w = frame.offsetWidth;
+        h = frame.offsetHeight;
+      }
+      box.style.aspectRatio = w > 0 && h > 0 ? w + ' / ' + h : '16 / 9';
+      if (parseInt(frame.getAttribute('width'), 10) > 0) box.style.maxWidth = parseInt(frame.getAttribute('width'), 10) + 'px';
+      frame.setAttribute('data-bz-embed-display', frame.style.display || '');
+      frame.style.display = 'none';
+    }
+
+    box.appendChild(el('p', 'bz-embed-blocked__text', fill(T.embedNotice, values)));
+    var actions = el('div', 'bz-embed-blocked__actions');
+    var allow = el('button', 'bz-embed-blocked__allow', fill(T.embedAllow, values));
+    allow.type = 'button';
+    allow.addEventListener('click', function () { allowCategory(category); });
+    var settings = el('button', 'bz-embed-blocked__settings', T.settingsButton);
+    settings.type = 'button';
+    settings.addEventListener('click', function () { openPrefs(); });
+    actions.appendChild(allow);
+    actions.appendChild(settings);
+    box.appendChild(actions);
+    return box;
+  }
+
+  /* Draw a notice for every held frame, and take it away once its category is
+   * allowed (the gate has given the frame its src by then). */
+  function placeholders() {
+    var frames = document.querySelectorAll('iframe[data-bz-consent][data-bz-src]');
+    for (var i = 0; i < frames.length; i++) {
+      var frame = frames[i];
+      var category = frame.getAttribute('data-bz-consent');
+      var before = frame.previousElementSibling;
+      if (frame.getAttribute('data-bz-ran') || api.allowed(category)) {
+        if (isPlaceholder(before)) before.parentNode.removeChild(before);
+        if (frame.hasAttribute('data-bz-embed-display')) {
+          frame.style.display = frame.getAttribute('data-bz-embed-display');
+          frame.removeAttribute('data-bz-embed-display');
+        }
+        continue;
+      }
+      if (!isPlaceholder(before) && frame.parentNode) frame.parentNode.insertBefore(placeholderFor(frame, category), frame);
+    }
+  }
+
   /* ----------------------------------------------------------------- start */
 
   function start() {
@@ -543,6 +682,9 @@
     buildRevisit();
     bindPage();
     fillDeclarations();
+    placeholders();
+    document.addEventListener('bz:consent', placeholders);
+    document.addEventListener('bz:consent', sync);
 
     /* Global Privacy Control on a first visit is an explicit opt-out: it is
      * recorded like a Reject, and confirmed visibly, without a banner. */
@@ -556,7 +698,10 @@
 
     /* Cookies set during rendering by something that did not go through a
      * blocked script: a second clearing pass once the page has loaded. */
-    window.addEventListener('load', function () { api.clear(); });
+    window.addEventListener('load', function () {
+      api.clear();
+      placeholders();
+    });
   }
 
   window.bzConsentUi = {

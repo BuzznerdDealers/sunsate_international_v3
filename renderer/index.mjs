@@ -196,7 +196,42 @@
 // 4.26.4 — posts: the `post-feed` widget (post snippets, paged, hidden when there are none) and
 // `post-article` (one post, for the Post template's live post page), with the blog pages and
 // post template that use them.
-export const RENDERER_VERSION = '4.26.4';
+// 4.27.0 — a live post draws like a page. The build writes /partials/post-context.json beside
+// the post shell (components, the Buttons library, forms as `publicForm`, menus, icons, the page
+// list, the site's own widgets) and the client hands it to the renderer, so shared sections,
+// custom widgets, library buttons and forms in a post are no longer dropped; the post's
+// instance styles, component CSS/scripts and own script now apply; a Latest posts block in a
+// post reads the live posts. The shell is always /blog/_post. Also carries the Text and
+// Heading typography fix (`copy` style fields), which 4.26.4 sites never received.
+// 4.28.0 — posts are files again (site/blog/posts, built like pages), as before 4.26.4's live
+// posts. The live post page (/blog/_post, /partials/post-context.json, the renderer copy under
+// /partials/renderer) and the /blog rewrites are gone; `post-feed` and `post-article` are
+// retired and draw nothing where a page still places one; the blog index is the build's list
+// of post files again, even where a dealer page sits at the blog address.
+// 4.29.0 — search & sharing settings reach the site. A post's search title, meta description,
+// keywords, share image and "hide from search engines" were saved and never read by the build;
+// they now override the post's own title, summary and featured image, and a hidden post leaves
+// the sitemap and llms.txt (it stays on the blog). A page gains an optional search title
+// (`seo.title`), with the page title as the default. Build-only: nothing renders differently.
+// 4.30.0 — cookie consent follows the dealer's register alone. The hard-coded rule that held
+// YouTube and Vimeo under Marketing is gone, so the video block's player (youtube-nocookie.com)
+// is held under whatever category the dealer files YouTube in, or not at all when they file it
+// as necessary. The starter register gains YouTube, Vimeo and Google Maps (Functional), the
+// storefront's bn_* cookies, GA4's _ga_* and Hotjar's real names, and Google Ads' gtag path. A
+// URL takes the longest matching pattern; a pattern under a necessary category exempts it. A
+// held video or map shows a notice with "Allow …" and "Manage consent" (text keys embedNotice /
+// embedAllow). A script the page creates is held as its own element, so onload survives
+// consent; held scripts keep their attributes; image pixels are held; a cookie name ending in
+// `*` is cleared by prefix. Analytics, Marketing and provider categories can no longer be
+// necessary; opt-in pre-ticks nothing; Global Privacy Control overrides an Accept given
+// without it; a choice lasts at most a year; the revisit button is drawn when no "Cookie
+// settings" link is on the page; the consent log carries the settings version and GPC. After
+// every choice the banner POSTs to the storefront's /api/consent-sync (config `syncUrl`), which
+// expires the HttpOnly bn_* cookies the visitor no longer allows.
+// 4.30.1 — under opt-out, the consent banner's notice carries the "Do Not Sell or Share" link
+// (text key dnsLabel) beside the policy link, as the common consent tools' US banner does. It
+// shows only while the dealer's Do Not Sell opt-out is on, and acts like the #do-not-sell hook.
+export const RENDERER_VERSION = '4.30.1';
 
 export {
   LOCATION_SOURCE,
@@ -220,7 +255,17 @@ export {
 } from './location-pages.mjs';
 export { isValidPageType, pageTypeOptions } from './analytics-vocab.mjs';
 export { analyticsConfig, analyticsHead, missingIdentity } from './analytics.mjs';
-export { consentConfig, consentHead, consentGateScript, consentCategoryOf, gateMarkup, CONSENT_MODES } from './consent.mjs';
+export {
+  consentConfig,
+  consentHead,
+  consentGateScript,
+  consentCategoryOf,
+  classifyUrl,
+  gateMarkup,
+  CONSENT_MODES,
+  MAX_EXPIRY_DAYS,
+  NEVER_NECESSARY,
+} from './consent.mjs';
 
 export {
   BEHAVIOURS,

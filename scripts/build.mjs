@@ -97,6 +97,16 @@ const warn = (m) => {
 // wherever it appears, and keeps a form's validation, consent and routing in one
 // place instead of re-invented per page by whoever edited it last.
 
+/** A search override as written, or '' when it is unset or only spaces. */
+function seoText(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+/** A generated page's search title gets its tokens filled like its title does. */
+function withFilledSeoTitle(seo, subject) {
+  return seo && seoText(seo.title) ? { ...seo, title: fillTokens(seo.title, subject) } : seo;
+}
+
 function loadById(dir) {
   const out = {};
   if (!existsSync(dir)) return out;
@@ -545,6 +555,7 @@ function expandLocationPages(entries) {
           out: locationOut(path),
           title: fillTokens(p.title, person),
           description: fillTokens(p.description, person),
+          seo: withFilledSeoTitle(p.seo, person),
         });
       }
       continue;
@@ -573,6 +584,7 @@ function expandLocationPages(entries) {
         locationSlug: location.slug,
         title: fillTokens(p.title, location),
         description: fillTokens(p.description, location),
+        seo: withFilledSeoTitle(p.seo, location),
       });
     }
   }
@@ -616,7 +628,8 @@ for (const p of expandLocationPages(pages)) {
       fontPreload: FONT_PRELOAD,
       chrome: { header: rendered.header, footer: rendered.footer },
       storefrontPrefix: PREFIX,
-      title: p.title,
+      // The search title is an optional override; the page title is the default.
+      title: seoText(p.seo && p.seo.title) || p.title,
       description: p.description || config.seo.defaultDescription,
       canonical: config.url + p.path,
       bodyHtml: rendered.body,
@@ -679,6 +692,7 @@ if (blogSettings.enabled && posts.length) {
         : [{ id: 'legacy-body', type: 'customHtml', props: { html: post.body || '' } }];
 
     for (const post of posts) {
+      const seo = post.seo || {};
       // A post's title, date and cover come from the post record rather than from
       // its nodes, so they are composed here and the node tree starts at the body.
       const masthead = `<div class="bz-block"><div class="bz-container bz-prose">
@@ -704,24 +718,24 @@ if (blogSettings.enabled && posts.length) {
           fontPreload: FONT_PRELOAD,
           chrome: { header: rendered.header, footer: rendered.footer },
           storefrontPrefix: PREFIX,
-          title: post.title,
-          description: post.description || config.seo.defaultDescription,
+          // Every search & sharing field is an optional override of the post's own
+          // title, summary and featured image. They were saved by the dashboard and
+          // never read here, so setting them changed nothing on the site.
+          title: seoText(seo.title) || post.title,
+          description: seoText(seo.description) || post.description || config.seo.defaultDescription,
           canonical: `${config.url}${base}/${post.slug}`,
           bodyHtml: `<article>${masthead}${rendered.body}</article>`,
           pageCss: [rendered.styles, post.css || '', rendered.nodeStyles].filter(Boolean).join('\n'),
           pageJs: [...(rendered.scripts ?? []), ...(postJs ? [postJs] : [])],
-          ogImage: post.coverImage,
-          noindex: false,
-          keywords: post.keywords || [],
+          ogImage: seo.ogImage || post.coverImage,
+          noindex: !!seo.noindex,
+          keywords: (Array.isArray(seo.keywords) && seo.keywords.length ? seo.keywords : post.keywords) || [],
           analyticsPage: { pageType: POST_PAGE_TYPE },
         }),
       );
     }
 
-    // A dealer's own page at the blog address (the default `/blog` page, with its Post Feed)
-    // is the index; the generated list below is only the fallback for a site without one.
     const indexChrome = chromeFor({ kind: 'blog' });
-    if (!emitted.some((p) => p.path === base))
     write(
       `${base.slice(1)}/index.html`,
       renderShell({
@@ -753,45 +767,6 @@ ${posts
         noindex: false,
       }),
     );
-  }
-}
-
-/* ---------------------------------------------------------------- post page
-
-   Posts live in the platform database and are read when the page is viewed, so a post
-   published tomorrow, or taken down today, needs no rebuild. One static shell serves every
-   address under the blog — `vercel.json` rewrites `/blog/:slug` to it — and
-   `client/widgets.js` fills it from the live post, drawing the post's blocks with the same
-   renderer the build uses (copied to /partials/renderer, loaded only on these pages).
-   Posts authored as files (`site/blog/posts`) are real files and win over the rewrite. */
-if (blogSettings.enabled) {
-  const shellNodes = parseDocument(readJsonIf(join(BLOG, 'post-page.json'), { version: 2, nodes: [] })).nodes;
-  if (shellNodes.length) {
-    const shell = renderWithTemplate({ kind: 'post', slug: '_post' }, shellNodes);
-    write(
-      `${blogBase.slice(1)}/_post/index.html`,
-      renderShell({
-        custom: CUSTOM,
-        config,
-        fontsHref: FONTS_HREF,
-        fontPreload: FONT_PRELOAD,
-        chrome: { header: shell.header, footer: shell.footer },
-        storefrontPrefix: PREFIX,
-        title: blogSettings.title || 'News',
-        description: config.seo.defaultDescription,
-        canonical: `${config.url}${blogBase}`,
-        bodyHtml: `<article>${shell.body}</article>`,
-        pageCss: [shell.styles, shell.nodeStyles].filter(Boolean).join('\n'),
-        pageJs: shell.scripts ?? [],
-        ogImage: null,
-        noindex: false,
-        analyticsPage: { pageType: POST_PAGE_TYPE },
-      }),
-    );
-    cpSync(RENDERER, join(DIST, 'partials', 'renderer'), {
-      recursive: true,
-      filter: (src) => !/\.spec\.mjs$/.test(src) && !/[\\/]client$/.test(src),
-    });
   }
 }
 
@@ -885,9 +860,11 @@ write(
 // The real blog base from settings, not a hardcoded /blog — a dealer whose blog
 // lives at /news was emitting a sitemap full of addresses that 404.
 const sitemapBlogBase = posts.length ? blogBase : null;
+// A post hidden from search engines stays off the sitemap, as a hidden page does.
+const indexablePosts = posts.filter((p) => !(p.seo && p.seo.noindex));
 const sitemapUrls = indexable
   .map((p) => config.url + p.path)
-  .concat(posts.map((p) => `${config.url}${sitemapBlogBase}/${p.slug}`))
+  .concat(indexablePosts.map((p) => `${config.url}${sitemapBlogBase}/${p.slug}`))
   .concat(sitemapBlogBase ? [config.url + sitemapBlogBase] : [])
   .concat([`${config.url}/${PREFIX}`]);
 write(
@@ -914,7 +891,7 @@ Hours: ${biz.openingHours.join('; ')}.
 ## Pages
 ${indexable.map((p) => `- [${p.title}](${config.url}${p.path}): ${p.description || ''}`).join('\n')}
 
-${posts.length ? `## Posts\n${posts.map((p) => `- [${p.title}](${config.url}/blog/${p.slug}): ${p.description || ''}`).join('\n')}\n` : ''}
+${indexablePosts.length ? `## Posts\n${indexablePosts.map((p) => `- [${p.title}](${config.url}/blog/${p.slug}): ${p.description || ''}`).join('\n')}\n` : ''}
 ## Inventory
 - Browse live inventory, pricing and availability: ${config.url}/${PREFIX}
 `,
