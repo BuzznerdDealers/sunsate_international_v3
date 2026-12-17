@@ -211,3 +211,9 @@
 [data-bz-node="home-trailers"] > .bz-section { padding-block: 100px 120px; }
 [data-bz-node="home-brands"].bz-section,
 [data-bz-node="home-brands"] > .bz-section { padding-block: 0px 120px; }
+
+/* The cookie banner is drawn on a dark card on this page. The site-wide darker
+   orange (for white banners) is 3:1 on it; the original orange is 6:1. */
+#bz-consent-root .bz-consent__policy,
+#bz-consent-root .bz-cbtn--secondary,
+#bz-consent-root .bz-cbtn--link { color: #ff7144; }

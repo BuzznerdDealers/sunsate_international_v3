@@ -1,0 +1,162 @@
+{
+  "version": 2,
+  "nodes": [
+    {
+      "id": "ac-hero",
+      "type": "hero",
+      "props": {
+        "headingLevel": 1,
+        "eyebrow": "HOME / ACCESSIBILITY STATEMENT",
+        "headline": "Accessibility Statement",
+        "subhead": "Our commitment to a website everyone can use. Last updated December 17, 2026."
+      },
+      "styles": {
+        "base": {
+          "textColor": "#ffffff"
+        }
+      }
+    },
+    {
+      "id": "ac-intro",
+      "type": "section",
+      "props": {
+        "width": "boxed",
+        "paddingY": 9,
+        "background": "card",
+        "anchor": "ac-intro"
+      },
+      "children": [
+        {
+          "id": "ac-intro-row",
+          "type": "row",
+          "props": {
+            "gap": 5
+          },
+          "children": [
+            {
+              "id": "ac-intro-col",
+              "type": "column",
+              "props": {
+                "span": 12
+              },
+              "children": [
+                {
+                  "id": "ac-intro-t",
+                  "type": "text",
+                  "props": {
+                    "width": "prose",
+                    "text": "Sun State International Trucks and Sun State Trailers want everyone to be able to find, read and use this website, including people who use screen readers, keyboards, voice control, screen magnifiers or other assistive technology.\n\nWe are working to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, and we check the site against them as it changes."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ac-body",
+      "type": "section",
+      "props": {
+        "width": "boxed",
+        "paddingY": 10,
+        "background": "card"
+      },
+      "children": [
+        {
+          "id": "ac-body-row",
+          "type": "row",
+          "props": {
+            "gap": 5
+          },
+          "children": [
+            {
+              "id": "ac-body-col",
+              "type": "column",
+              "props": {
+                "span": 12
+              },
+              "children": [
+                {
+                  "id": "ac-measures-h",
+                  "type": "heading",
+                  "props": {
+                    "text": "What we have done",
+                    "headingLevel": 2,
+                    "anchor": "ac-measures"
+                  }
+                },
+                {
+                  "id": "ac-measures-b",
+                  "type": "text",
+                  "props": {
+                    "text": "The site can be used with a keyboard alone, and a \"Skip to main content\" link is the first thing a keyboard visitor reaches on every page. Pages use headings, landmarks and labelled navigation so a screen reader can move around them. Images carry text alternatives, form fields have labels, and text and buttons are set to meet the WCAG colour-contrast minimums. Video that plays automatically in the background of a page has a button to pause it.",
+                    "width": "full"
+                  }
+                },
+                {
+                  "id": "ac-limits-h",
+                  "type": "heading",
+                  "props": {
+                    "text": "Known limitations",
+                    "headingLevel": 2,
+                    "anchor": "ac-limits"
+                  }
+                },
+                {
+                  "id": "ac-limits-b",
+                  "type": "text",
+                  "props": {
+                    "text": "Some content on this site comes from other providers and may not be fully accessible: embedded YouTube and Vimeo videos, maps, our online parts store, and the websites of our brand and finance partners that we link to. Older posts and documents, including PDF brochures, may not yet meet every guideline. We are working on these as we find them.",
+                    "width": "full"
+                  }
+                },
+                {
+                  "id": "ac-contact-h",
+                  "type": "heading",
+                  "props": {
+                    "text": "Feedback and assistance",
+                    "headingLevel": 2,
+                    "anchor": "ac-contact"
+                  }
+                },
+                {
+                  "id": "ac-contact-b",
+                  "type": "text",
+                  "props": {
+                    "text": "If you have trouble using any part of this website, or you need information in another format, please tell us which page you were on and what got in the way. You can call us at (800) 741-7566, email e-contact@sunstateintl.com, or use our contact page. We will work with you to get you the information or service you need, and we will use what you tell us to improve the site.",
+                    "width": "full"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ac-cta",
+      "type": "sharedSection",
+      "props": {
+        "sectionId": "cta-band",
+        "values": {
+          "eyebrow": "NEED HELP USING THIS SITE?",
+          "heading": "Please contact us.",
+          "body": "If a page, form or document on this site is hard to use, we will help you get what you need by phone or email.",
+          "primaryLabel": "Call (800) 741-7566",
+          "primaryUrl": "tel:+18007417566",
+          "secondaryLabel": "Contact us",
+          "secondaryUrl": "/contact",
+          "background": "ink"
+        }
+      },
+      "styles": {
+        "base": {
+          "buttonRadius": 8,
+          "textColor": "#ffffff"
+        }
+      },
+      "children": []
+    }
+  ]
+}

@@ -45,11 +45,33 @@
     if (block) block.classList.add('ss-embed-replaced');
   }
 
+  /* A player's title is what a screen reader announces for it, so each one has
+   * to be different. The link text ("Watch on YouTube →") is the same on every
+   * card, so the title is the card's own heading, or the link text without the
+   * verb and arrow, and a run of identical titles is numbered. */
+  function plainTitle(a) {
+    var card = a.closest('.bz-col');
+    var heading = card && card.querySelector('h2, h3, h4');
+    var text = heading ? heading.textContent : a.textContent.replace(/^\s*Watch\s+/i, '').replace(/\s*[\u2192\u2190]\s*$/, '');
+    return text.replace(/\s+/g, ' ').trim() || 'Video';
+  }
+
+  var links = [];
   ['videos-library', 'videos-featured'].forEach(function (id) {
     var root = document.querySelector('[data-bz-node="' + id + '"]');
     if (!root) return;
     root.querySelectorAll('a[href*="youtube.com"], a[href*="youtu.be"], a[href*="vimeo.com"]').forEach(function (a) {
-      upgrade(a, a.textContent.trim());
+      links.push({ link: a, title: plainTitle(a) });
     });
+  });
+  var totals = {}, seen = {};
+  links.forEach(function (l) { totals[l.title] = (totals[l.title] || 0) + 1; });
+  links.forEach(function (l) {
+    var key = l.title, title = key;
+    if (totals[key] > 1) {
+      seen[key] = (seen[key] || 0) + 1;
+      title += ' \u2014 video ' + seen[key] + ' of ' + totals[key];
+    }
+    upgrade(l.link, title);
   });
 })();

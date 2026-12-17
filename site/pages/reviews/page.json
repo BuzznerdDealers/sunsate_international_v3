@@ -69,6 +69,7 @@
                   "id": "rh-list",
                   "type": "list",
                   "props": {
+                    "headingLevel": 1,
                     "columns": 1,
                     "items": [
                       {
@@ -144,7 +145,8 @@
                           "props": {
                             "width": "full",
                             "video": {
-                              "src": "https://www.youtube.com/watch?si=hPGR5PtZEPfLAquf&v=xEPu2uXyeH4&feature=youtu.be"
+                              "src": "https://www.youtube.com/watch?si=hPGR5PtZEPfLAquf&v=xEPu2uXyeH4&feature=youtu.be",
+                              "title": "Customer review video 1 of 7"
                             }
                           }
                         }
@@ -163,7 +165,8 @@
                           "props": {
                             "width": "full",
                             "video": {
-                              "src": "https://www.youtube.com/watch?si=L6kzoBgsTO2v2jjB&v=BNIzmkP7PwI&feature=youtu.be"
+                              "src": "https://www.youtube.com/watch?si=L6kzoBgsTO2v2jjB&v=BNIzmkP7PwI&feature=youtu.be",
+                              "title": "Customer review video 2 of 7"
                             }
                           }
                         }
@@ -182,7 +185,8 @@
                           "props": {
                             "width": "full",
                             "video": {
-                              "src": "https://youtu.be/DTn7LYER5rg?si=hFsehlsIVfSWXu1F"
+                              "src": "https://youtu.be/DTn7LYER5rg?si=hFsehlsIVfSWXu1F",
+                              "title": "Customer review video 3 of 7"
                             }
                           }
                         }
@@ -233,7 +237,8 @@
                           "props": {
                             "width": "full",
                             "video": {
-                              "src": "https://youtu.be/gVdppOwDrAE?si=xOmDmqVwsb9vSLsG"
+                              "src": "https://youtu.be/gVdppOwDrAE?si=xOmDmqVwsb9vSLsG",
+                              "title": "Customer review video 4 of 7"
                             }
                           }
                         }
@@ -252,7 +257,8 @@
                           "props": {
                             "width": "full",
                             "video": {
-                              "src": "https://youtu.be/YHF55PA4SRE?si=QuAxyW2IyYUd6Iqr"
+                              "src": "https://youtu.be/YHF55PA4SRE?si=QuAxyW2IyYUd6Iqr",
+                              "title": "Customer review video 5 of 7"
                             }
                           }
                         }
@@ -271,7 +277,8 @@
                           "props": {
                             "width": "full",
                             "video": {
-                              "src": "https://youtu.be/PuMFd8zqDgk?si=r4HZY3TYARZMMqBn"
+                              "src": "https://youtu.be/PuMFd8zqDgk?si=r4HZY3TYARZMMqBn",
+                              "title": "Customer review video 6 of 7"
                             }
                           }
                         }
@@ -304,7 +311,8 @@
                           "props": {
                             "width": "full",
                             "video": {
-                              "src": "https://youtu.be/Y2htJxBbh4c?si=Fb1OigGG8CYMXw-L"
+                              "src": "https://youtu.be/Y2htJxBbh4c?si=Fb1OigGG8CYMXw-L",
+                              "title": "Customer review video 7 of 7"
                             }
                           }
                         }
