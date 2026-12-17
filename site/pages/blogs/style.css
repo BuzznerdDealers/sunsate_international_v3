@@ -54,6 +54,8 @@
 /* The dark panel sets its own colours rather than tinting every descendant,
    so the kicker keeps the accent and the body keeps the chrome scale. */
 [data-bz-node="bn-ap-h"] h2 { color: var(--chrome-text); }
+/* The kicker above it: --muted is a light-ground grey (2.9:1 on this panel). */
+[data-bz-node="bn-ap-h"] .bz-eyebrow { color: #A3A3A3; }
 [data-bz-node="bn-ap-b"] p { color: var(--chrome-body); }
 [data-bz-node="bn-ap-links"] .bz-btns { flex-direction: column; align-items: flex-start; gap: 10px; margin-block: 0; }
 [data-bz-node="bn-ap-links"] .bz-btn--link {

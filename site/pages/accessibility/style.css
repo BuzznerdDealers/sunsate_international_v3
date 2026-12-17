@@ -1,0 +1,44 @@
+/* A legal page is one column of prose; the headings carry their own anchors. */
+[data-bz-node="ac-body-col"] .bz-block--heading { padding-block: 40px 0; }
+[data-bz-node="ac-body-col"] h2 { font-size: 26px; scroll-margin-top: 24px; }
+[data-bz-node="ac-body-col"] .bz-text { max-width: 80ch; }
+[data-bz-node="ac-body-col"] .bz-text p { font-size: 15px; line-height: 1.75; color: #3f3f3f; }
+[data-bz-node="ac-hero"] { min-height: 0; }
+
+/* --- Hero geometry, measured from the handoff --- */
+.bz-block--hero { padding-block: 72px; text-align: start; }
+.bz-block--hero .bz-hero__copy { max-width: 900px; }
+.bz-block--hero h1 { font-size: 44px; line-height: 1.14; margin-bottom: 18px; }
+.bz-block--hero .bz-eyebrow { color: #A0A0A0; }
+.bz-block--hero .bz-hero__sub { font-size: 15px; line-height: 1.7; color: #C7C1B4; max-width: none; margin: 0; }
+
+/* --- The handoff sets the legal pages in a 900px measure ---
+   Scoped to main. Unscoped, these reached the header and footer as well, which
+   sit outside it: the footer was squeezed from 1376px to 900px and its type was
+   restyled with the page's own — 16px paragraphs in #3f3f3f on a #141414 band,
+   and 24px column headings — so the footer on these three pages did not match
+   the rest of the site. */
+main .bz-section > .bz-container { max-width: 900px; }
+main .bz-block h2 { font-size: 24px; line-height: 1.6; margin: 0 0 16px; }
+main .bz-block h2 + * { margin-top: 0; }
+main .bz-block p { font-size: 16px; line-height: 1.75; color: var(--body-text); margin: 0 0 14px; }
+main .bz-block p:last-child { margin-bottom: 0; }
+
+[data-bz-node="ac-intro"] { padding-block: 72px 0; }
+[data-bz-node="ac-body"] { padding-block: 0 90px; }
+[data-bz-node="ac-body"] .bz-block + .bz-block { padding-block-start: 0; }
+[data-bz-node="ac-body"] [id] { scroll-margin-top: 120px; }
+[data-bz-node="ac-body"] .bz-block--heading { margin-top: 40px; }
+[data-bz-node="ac-body"] .bz-block--heading:first-child { margin-top: 0; }
+
+
+/* The handoff's contact band on the legal pages: a 900px well at 72px. */
+[data-bz-section="cta-band"] > .bz-section { padding-block: 72px; }
+[data-bz-section="cta-band"] > .bz-section > .bz-container { max-width: 900px; }
+[data-bz-section="cta-band"] h2 { font-size: 26px; }
+
+@media (max-width: 640px) {
+  .bz-block--hero { padding-block: 72px; }
+  .bz-block--hero h1 { font-size: 30px; }
+}
+
