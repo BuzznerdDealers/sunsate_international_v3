@@ -44,6 +44,48 @@
       "required": true
     },
     {
+      "id": "f-mxtbg5wc1",
+      "type": "dropdown",
+      "label": " Location ",
+      "required": true,
+      "options": [
+        {
+          "label": "Tampa, FL"
+        },
+        {
+          "label": "Aftermarket Tampa, FL"
+        },
+        {
+          "label": "Brooksville, FL"
+        },
+        {
+          "label": "Davenport, FL"
+        },
+        {
+          "label": "Sarasota, FL"
+        }
+      ],
+      "width": "half"
+    },
+    {
+      "id": "f-mxtbhoya2",
+      "type": "dropdown",
+      "label": "Department",
+      "required": true,
+      "options": [
+        {
+          "label": "Service & Repair"
+        },
+        {
+          "label": "Extended Service Contracts"
+        },
+        {
+          "label": "Parts Department"
+        }
+      ],
+      "width": "half"
+    },
+    {
       "id": "rq-qty",
       "type": "number",
       "label": "How many units?",
@@ -102,5 +144,5 @@
       "contactName": "Request a Quote"
     }
   ],
-  "updatedAt": "2026-12-09T16:08:38.988Z"
+  "updatedAt": "2026-12-18T18:24:59.299Z"
 }
