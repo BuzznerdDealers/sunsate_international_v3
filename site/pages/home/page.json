@@ -2400,6 +2400,32 @@
                     "snapshot": {
                       "listings": [
                         {
+                          "slug": "8-2019-kenworth-t880",
+                          "href": "products/8-2019-kenworth-t880",
+                          "title": "2019 KENWORTH T880",
+                          "price": "$119,900",
+                          "facts": [
+                            {
+                              "label": "Model",
+                              "value": "T880"
+                            },
+                            {
+                              "label": "Fuel Type",
+                              "value": "Diesel"
+                            },
+                            {
+                              "label": "Drive",
+                              "value": "8x4"
+                            }
+                          ],
+                          "image": {
+                            "src": "https://vendure.buzznerdrv.com/assets/preview/45/dms-11068985548__preview.jpg",
+                            "alt": "2019 KENWORTH T880",
+                            "width": 600,
+                            "height": 400
+                          }
+                        },
+                        {
                           "slug": "8-2027-international-hx-3",
                           "href": "products/8-2027-international-hx-3",
                           "title": "2027 INTERNATIONAL HX",
@@ -2473,32 +2499,6 @@
                           "image": {
                             "src": "https://vendure.buzznerdrv.com/assets/preview/01/1__preview.jpeg",
                             "alt": "2026 INTERNATIONAL LT",
-                            "width": 600,
-                            "height": 400
-                          }
-                        },
-                        {
-                          "slug": "8-2027-international-mv-5",
-                          "href": "products/8-2027-international-mv-5",
-                          "title": "2027 INTERNATIONAL MV",
-                          "price": "$116,900",
-                          "facts": [
-                            {
-                              "label": "Condition",
-                              "value": "New"
-                            },
-                            {
-                              "label": "Transmission",
-                              "value": "Automatic"
-                            },
-                            {
-                              "label": "Fuel Type",
-                              "value": "Diesel"
-                            }
-                          ],
-                          "image": {
-                            "src": "https://vendure.buzznerdrv.com/assets/preview/3b/dms-11020693232__preview.jpg",
-                            "alt": "2027 INTERNATIONAL MV",
                             "width": 600,
                             "height": 400
                           }
